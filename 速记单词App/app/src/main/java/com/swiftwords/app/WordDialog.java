@@ -135,9 +135,7 @@ public final class WordDialog {
         dialog.setOnShowListener(d -> {
             if (edit) dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
                 String kind = "user".equals(word.source) ? "新增词" : "内置词";
-                String tip = "user".equals(word.source)
-                        ? "确定删除这个新增词？此操作不可撤销。"
-                        : "确定删除这个内置词？它会先隐藏起来，可在「设置 → 词库与词条 → 恢复隐藏词」里恢复。";
+                String tip = "确定删除这个" + kind + "？它会先进入隐藏词管理，可恢复或彻底删除。";
                 new AlertDialog.Builder(context)
                         .setTitle("删除" + kind + "：" + word.word)
                         .setMessage(tip)

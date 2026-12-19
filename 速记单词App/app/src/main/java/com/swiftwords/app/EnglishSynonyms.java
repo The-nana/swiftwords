@@ -180,7 +180,24 @@ public final class EnglishSynonyms {
             {"correct", "right", "accurate", "proper"},
             {"wrong", "incorrect", "mistaken", "false"},
             {"true", "real", "genuine", "actual"},
-            {"false", "untrue", "fake", "artificial"}
+            {"false", "untrue", "fake", "artificial"},
+            {"bookshop", "bookstore", "book shop", "book store"},
+            {"supermarket", "market", "grocery"},
+            {"policeman", "police officer", "policewoman"},
+            {"postman", "mailman", "postal worker"},
+            {"headmaster", "principal", "schoolmaster"},
+            {"holiday", "vacation"},
+            {"luggage", "baggage"},
+            {"pants", "trousers"},
+            {"eraser", "rubber"},
+            {"ground", "playground"},
+            {"motorbike", "motorcycle"},
+            {"bicycle", "bike"},
+            {"shop", "store"},
+            {"everyone", "everybody"},
+            {"someone", "somebody"},
+            {"anyone", "anybody"},
+            {"nobody", "no one"}
     };
 
     private static final Map<String, Integer> INDEX = new HashMap<>();
@@ -196,7 +213,25 @@ public final class EnglishSynonyms {
 
     private static String normalize(String s) {
         if (s == null) return "";
-        return s.toLowerCase(Locale.US).replaceAll("[^a-z' -]", "").replaceAll("\\s+", " ").trim();
+        String t = s.toLowerCase(Locale.US).replaceAll("[^a-z' -]", "")
+                .replaceAll("\\s+", " ").trim();
+        return canonical(t);
+    }
+
+    /** 常见英美拼写统一，避免 colour/color、organise/organize 被判错。 */
+    public static String canonical(String s) {
+        if (s == null) return "";
+        return s.toLowerCase(Locale.US)
+                .replace("colour", "color")
+                .replace("centre", "center")
+                .replace("organis", "organiz")
+                .replace("realis", "realiz")
+                .replace("analys", "analyz")
+                .replace("recognis", "recogniz")
+                .replace("travelling", "traveling")
+                .replace("cancelled", "canceled")
+                .replace("licence", "license")
+                .replace("defence", "defense");
     }
 
     /** 返回一个英文词的同义词（不含自身），用于展示；没有收录返回空列表。 */

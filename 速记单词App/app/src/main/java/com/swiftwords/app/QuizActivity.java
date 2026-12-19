@@ -428,10 +428,17 @@ public class QuizActivity extends BaseActivity {
 
     private static boolean englishMatches(String input, String word) {
         if (input.isEmpty() || word == null) return false;
-        String b = englishNormal(word);
-        if (input.equals(b)) return true;
-        // 高质量英文同义词也判对：如题面「选择」正确答案 option，输入 choose 判对。
-        if (EnglishSynonyms.areSynonyms(input, b)) return true;
+        String a = EnglishSynonyms.canonical(englishNormal(input));
+        String b = EnglishSynonyms.canonical(englishNormal(word));
+        if (a.isEmpty() || b.isEmpty()) return false;
+        if (a.equals(b)) return true;
+        // 高质量英文同义词也判对：如书店答案 bookstore，输入 bookshop 也算对。
+        if (EnglishSynonyms.areSynonyms(a, b)) return true;
+        return inflectionForms(a).contains(b) || inflectionForms(b).contains(a);
+    }
+
+    /** 常见屈折变化；双向比较，避免答案 stopped 时输入 stop 被判错。 */
+    private static Set<String> inflectionForms(String b) {
         Set<String> forms = new HashSet<>();
         forms.add(b + "s");
         forms.add(b + "es");
@@ -451,7 +458,7 @@ public class QuizActivity extends BaseActivity {
             forms.add(b.substring(0, b.length() - 1) + "ed");
             forms.add(b.substring(0, b.length() - 1) + "ing");
         }
-        return forms.contains(input);
+        return forms;
     }
 
     private void skipAnswer() {
@@ -524,15 +531,23 @@ public class QuizActivity extends BaseActivity {
         }
         SpannableStringBuilder sb = new SpannableStringBuilder();
         appendLabel(sb, "变形词");
-        // 悬挂缩进：变形词首行顶格，中文释义及其换行统一缩进，读起来对齐。
-        int indent = Math.round(56 * getResources().getDisplayMetrics().density);
+        // 两列对齐：英文靠左，中文释义从同一列开始；按最长变形词动态计算列宽。
+        android.graphics.Paint paint = txtVariants.getPaint();
+        float maxWordWidth = 0f;
+        for (Word v : variants) {
+            if (v.word != null) maxWordWidth = Math.max(maxWordWidth, paint.measureText(v.word));
+        }
+        int indent = Math.round(maxWordWidth)
+                + Math.round(14 * getResources().getDisplayMetrics().density);
         for (Word v : variants) {
             sb.append('\n');
             int start = sb.length();
-            sb.append(v.word);
-            String mean = v.meaningDisplay();
-            if (!mean.isEmpty()) sb.append("  ").append(mean);
-            sb.setSpan(new android.text.style.LeadingMarginSpan.Standard(0, indent),
+            sb.append(v.word).append('\t');
+            String[] lines = v.meaningDisplay().split("\\n");
+            if (lines.length == 0) lines = new String[]{""};
+            sb.append(lines[0]);
+            for (int i = 1; i < lines.length; i++) sb.append("\n\t").append(lines[i]);
+            sb.setSpan(new android.text.style.TabStopSpan.Standard(indent),
                     start, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         txtVariants.setText(sb);

@@ -281,4 +281,21 @@ public class Prefs {
         int r = s % 60;
         return m + "分" + (r < 10 ? "0" : "") + r + "秒";
     }
+
+    /** 自动检查 GitHub 更新，默认开启。 */
+    public static boolean autoUpdate(Context c) {
+        return sp(c).getBoolean("autoUpdate", true);
+    }
+
+    public static void setAutoUpdate(Context c, boolean v) {
+        sp(c).edit().putBoolean("autoUpdate", v).apply();
+    }
+
+    public static long lastUpdateCheck(Context c) {
+        return sp(c).getLong("lastUpdateCheck", 0L);
+    }
+
+    public static void setLastUpdateCheck(Context c, long t) {
+        sp(c).edit().putLong("lastUpdateCheck", t).apply();
+    }
 }

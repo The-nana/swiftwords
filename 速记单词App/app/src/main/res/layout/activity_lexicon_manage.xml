@@ -33,7 +33,7 @@
             android:layout_marginTop="8dp"
             android:background="@drawable/chip_bg"
             android:stateListAnimator="@null"
-            android:text="恢复隐藏词"
+            android:text="隐藏词管理（恢复 / 彻底删除）"
             android:textAllCaps="false"
             android:textColor="?attr/textColorCustom" />
 

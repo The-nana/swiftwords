@@ -379,7 +379,7 @@
                 android:layout_marginTop="8dp"
                 android:background="@drawable/chip_bg"
                 android:stateListAnimator="@null"
-                android:text="恢复隐藏词"
+                android:text="隐藏词管理（恢复 / 彻底删除）"
                 android:textAllCaps="false"
                 android:textColor="?attr/textColorCustom" />
         </LinearLayout>
@@ -480,26 +480,155 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="软件图标"
+                    android:src="@mipmap/ic_launcher" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:layout_weight="1"
+                    android:text="速记单词 · 离线背词工具"
+                    android:textColor="?attr/textColorCustom"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtAboutVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="v2.3.0"
+                    android:textColor="?attr/textSubColor"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="3dp"
+                android:text="内置 8637 条高中必背词及变形词，支持原形辨析、变形辨析、中译英、权重抽题、艾宾浩斯复习、词库编辑与导入导出。数据默认保存在本机，离线即可使用。"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
             <Button
                 android:id="@+id/btnOpenManual"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/chip_bg"
                 android:stateListAnimator="@null"
                 android:text="使用说明"
                 android:textAllCaps="false"
                 android:textColor="?attr/textColorCustom" />
 
+            <Switch
+                android:id="@+id/switchAutoUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="自动检测更新（每天一次）"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnCheckUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="手动检查更新"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
             <TextView
-                android:id="@+id/txtAboutVersion"
+                android:id="@+id/txtUpdateStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="更新源：GitHub Releases"
+                android:textColor="?attr/textSubColor"
+                android:textSize="12sp" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:gravity="center"
-                android:text="速记单词 v2.1.0"
+                android:text="开源项目与许可"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnOpenRepo"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_github"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="本项目源码 · GitHub"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnOpenSherpa"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_github"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="sherpa-onnx · Apache-2.0"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnOpenEspeak"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_github"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="eSpeak NG · GPL-3.0-or-later"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnOpenPiper"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_github"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="Piper voices · 查看模型许可"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="语音模型包内包含第三方运行时与模型，具体许可以各上游项目为准。"
                 android:textColor="?attr/textSubColor"
-                android:textSize="14sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
     </LinearLayout>

@@ -50,7 +50,8 @@ public class LexiconManageActivity extends BaseActivity {
             }
         };
         list.setAdapter(adapter);
-        findViewById(R.id.btnRestoreHiddenManage).setOnClickListener(v -> restoreHiddenDialog());
+        findViewById(R.id.btnRestoreHiddenManage).setOnClickListener(v ->
+                startActivity(new Intent(this, HiddenWordsActivity.class)));
         findViewById(R.id.btnExportModified).setOnClickListener(v -> exportModified());
         findViewById(R.id.btnImportModified).setOnClickListener(v -> importModified());
         reload();
@@ -96,8 +97,8 @@ public class LexiconManageActivity extends BaseActivity {
     private void confirmDelete(Word w) {
         boolean isUser = "user".equals(w.source);
         String tip = isUser
-                ? "确定删除这个新增词？此操作不可撤销。"
-                : "确定删除这个修改过的内置词？它会先隐藏起来，可在「设置 → 词库与词条 → 恢复隐藏词」里恢复。";
+                ? "确定删除这个新增词？它会先进入隐藏词管理，可恢复或彻底删除。"
+                : "确定删除这个修改过的内置词？它会先进入隐藏词管理，可恢复或彻底删除。";
         new AlertDialog.Builder(this)
                 .setTitle("删除：" + w.word)
                 .setMessage(tip)

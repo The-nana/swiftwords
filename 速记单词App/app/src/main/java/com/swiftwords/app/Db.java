@@ -563,18 +563,22 @@ public class Db extends SQLiteOpenHelper {
         db.update(TABLE_WORDS, values(w), "id=?", new String[]{w.id});
     }
 
-    /** 删除词条：内置词标记为隐藏（可恢复），用户新增词则真正删除。 */
+    /** 删除词条：所有词（含用户新增）先进入隐藏区，可在「隐藏词管理」恢复。 */
     public String deleteWord(Word w) {
         if (w == null) return "没有可删除的词";
         SQLiteDatabase db = getWritableDatabase();
-        if ("user".equals(w.source)) {
-            db.delete(TABLE_WORDS, "id=?", new String[]{w.id});
-            return "已删除新增词：" + w.word;
-        }
         ContentValues cv = new ContentValues();
         cv.put("hidden", 1);
         db.update(TABLE_WORDS, cv, "id=?", new String[]{w.id});
-        return "已隐藏：" + w.word + "（可在设置里恢复）";
+        return "已隐藏：" + w.word + "（可在隐藏词管理里恢复或彻底删除）";
+    }
+
+    /** 彻底删除：不可恢复，只用于隐藏词管理里的二次确认。 */
+    public String purgeWord(Word w) {
+        if (w == null) return "没有可删除的词";
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete(TABLE_WORDS, "id=?", new String[]{w.id});
+        return "已彻底删除：" + w.word;
     }
 
     public void restoreWord(String id) {
@@ -903,6 +907,7 @@ public class Db extends SQLiteOpenHelper {
             settings.put("showAntonyms", Prefs.showAntonyms(appContext));
             settings.put("showSupplements", Prefs.showSupplements(appContext));
             settings.put("showOnceWrong", Prefs.showOnceWrong(appContext));
+            settings.put("autoUpdate", Prefs.autoUpdate(appContext));
             root.put("settings", settings);
             JSONObject images = new JSONObject();
             images.put("main", encodeImage(new File(appContext.getFilesDir(), "bg_main.img")));
@@ -977,6 +982,7 @@ public class Db extends SQLiteOpenHelper {
                 Prefs.setShowAntonyms(context, st.optBoolean("showAntonyms", true));
                 Prefs.setShowSupplements(context, st.optBoolean("showSupplements", true));
                 Prefs.setShowOnceWrong(context, st.optBoolean("showOnceWrong", false));
+                Prefs.setAutoUpdate(context, st.optBoolean("autoUpdate", true));
             }
             JSONObject imgs = root.optJSONObject("backgroundImages");
             File mainFile = new File(appContext.getFilesDir(), "bg_main.img");

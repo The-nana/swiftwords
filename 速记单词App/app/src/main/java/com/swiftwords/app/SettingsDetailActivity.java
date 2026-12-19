@@ -297,7 +297,8 @@ public class SettingsDetailActivity extends BaseActivity {
     private void setupLexicon() {
         findViewById(R.id.btnManageWords).setOnClickListener(v ->
                 startActivity(new Intent(this, LexiconManageActivity.class)));
-        findViewById(R.id.btnRestoreHidden).setOnClickListener(v -> restoreHiddenDialog());
+        findViewById(R.id.btnRestoreHidden).setOnClickListener(v ->
+                startActivity(new Intent(this, HiddenWordsActivity.class)));
     }
 
     private void restoreHiddenDialog() {
@@ -346,10 +347,56 @@ public class SettingsDetailActivity extends BaseActivity {
                 exportJson(db.exportHistory().toString(), "历史记录"));
         findViewById(R.id.btnExportAll).setOnClickListener(v ->
                 exportJson(db.exportData().toString(), "全部数据"));
-        ((TextView) findViewById(R.id.txtAboutVersion)).setText("速记单词 v2.2.0 · 内置离线神经语音");
+        ((TextView) findViewById(R.id.txtAboutVersion)).setText("v" + AppInfo.VERSION);
         findViewById(R.id.btnOpenManual).setOnClickListener(v ->
                 startActivity(new Intent(this, ManualActivity.class)));
+        openLink(R.id.btnOpenRepo, AppInfo.REPO_URL);
+        openLink(R.id.btnOpenSherpa, "https://github.com/k2-fsa/sherpa-onnx");
+        openLink(R.id.btnOpenEspeak, "https://github.com/espeak-ng/espeak-ng");
+        openLink(R.id.btnOpenPiper, "https://github.com/rhasspy/piper-voices");
+        ((Switch) findViewById(R.id.switchAutoUpdate)).setChecked(Prefs.autoUpdate(this));
+        ((Switch) findViewById(R.id.switchAutoUpdate)).setOnCheckedChangeListener(
+                (btn, checked) -> Prefs.setAutoUpdate(this, checked));
+        findViewById(R.id.btnCheckUpdate).setOnClickListener(v -> checkUpdate(true));
         refreshModelStatus();
+    }
+
+    private void openLink(int id, final String url) {
+        findViewById(id).setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception e) {
+                Toast.makeText(this, "无法打开浏览器", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void checkUpdate(final boolean manual) {
+        final TextView status = findViewById(R.id.txtUpdateStatus);
+        status.setText("正在检查 GitHub 更新…");
+        UpdateManager.check(this, manual, (release, error) -> {
+            if (error != null) {
+                status.setText(manual ? "检查失败：" + error : "更新源暂不可用");
+                if (manual) Toast.makeText(this, "检查失败：" + error, Toast.LENGTH_LONG).show();
+                return;
+            }
+            Prefs.setLastUpdateCheck(this, System.currentTimeMillis());
+            if (release == null || !release.newerThanCurrent()) {
+                status.setText("当前已是最新版本 v" + AppInfo.VERSION);
+                if (manual) Toast.makeText(this, "已是最新版本", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            status.setText("发现新版本 v" + release.version);
+            UpdateManager.showUpdateDialog(this, release);
+        });
+    }
+
+    private void openLink(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Toast.makeText(this, "无法打开浏览器", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void refreshModelStatus() {
@@ -357,7 +404,7 @@ public class SettingsDetailActivity extends BaseActivity {
         if (t == null) return;
         t.setText(OfflineSpeech.modelReady(this)
                 ? "语音模型：已加载（内置离线神经语音可用）"
-                : "语音模型：未加载（导入「速记单词_语音模型包.zip」后可发音，未加载时自动用系统语音）");
+                : "语音模型：未加载（导入「速记单词_语音模型包.zip」后可发音；未加载时自动用系统语音）");
     }
 
     private void exportJson(String content, String label) {

@@ -1,0 +1,20 @@
+package com.swiftwords.app;
+
+/** 全局版本与开源仓库信息，避免多处硬编码不一致。 */
+public final class AppInfo {
+    private AppInfo() {
+    }
+
+    public static final String VERSION = "2.3.0";
+    public static final int VERSION_CODE = 15;
+
+    public static final String REPO_OWNER = "The-nana";
+    public static final String REPO_NAME = "swiftwords";
+    public static final String REPO_URL = "https://github.com/" + REPO_OWNER + "/" + REPO_NAME;
+    public static final String RELEASES_URL = REPO_URL + "/releases";
+    public static final String API_LATEST = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/releases/latest";
+
+    public static final String DESCRIPTION =
+            "速记单词是一款离线优先的英语单词记忆工具：内置 8637 条高中必背词及变形词，"
+                    + "支持原形辨析、变形辨析、中译英、权重抽题、艾宾浩斯历史复习、词库编辑与导入导出。";
+}

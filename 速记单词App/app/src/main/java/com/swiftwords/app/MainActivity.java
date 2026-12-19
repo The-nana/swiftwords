@@ -38,6 +38,7 @@ public class MainActivity extends BaseActivity {
         setLayout(R.layout.activity_main);
         db = Db.get(this);
         db.ensureSeeded();
+        autoCheckUpdate();
 
         buildModules();
         applyScale();
@@ -238,6 +239,19 @@ public class MainActivity extends BaseActivity {
         Intent i = new Intent(this, ConfigActivity.class);
         i.putExtra("mode", mode);
         startActivity(i);
+    }
+
+    /** 自动更新：每天最多检查一次，静默失败，不打扰正常使用。 */
+    private void autoCheckUpdate() {
+        if (!Prefs.autoUpdate(this)) return;
+        long now = System.currentTimeMillis();
+        if (now - Prefs.lastUpdateCheck(this) < 24L * 60 * 60 * 1000) return;
+        Prefs.setLastUpdateCheck(this, now);
+        UpdateManager.check(this, false, (release, error) -> {
+            if (error == null && release != null && release.newerThanCurrent() && !isFinishing()) {
+                UpdateManager.showUpdateDialog(this, release);
+            }
+        });
     }
 
     private static class Module {
