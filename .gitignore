@@ -1,18 +1,19 @@
-# 构建与临时文件
+# 构建、临时文件与工作日志
 _temp/
 .workbuddy/
 *.pyc
 __pycache__/
 *.class
 
-# 打包输出（APK / 模型包体量大，单独交付）
-打包输出/*.apk
-打包输出/*.zip
+# 非软件源码：打包产物、交接记录、词库原始文档，仅保留在本地工作区
+打包输出/
+对话记录_*.txt
+2027*/
 
-# 语音模型二进制（单独 zip 交付）
+# 语音模型二进制（通过 Releases 单独交付）
 速记单词App/app/src/main/assets/tts_model/
 
-# 第三方库二进制（如需完整源码可自行下载，见安装与环境说明.txt）
+# 第三方库二进制（通过 Releases 单独交付）
 速记单词App/app/libs/*.aar
 速记单词App/app/libs/*.jar
 
