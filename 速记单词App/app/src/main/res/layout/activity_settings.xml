@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <TextView
+            android:id="@+id/txtSettingsCategoryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="设置"
+            android:textColor="?attr/textColorCustom"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- 常规：字体、题面、顶部偏移 -->
+        <LinearLayout
+            android:id="@+id/sectionGeneral"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="全局字体大小" />
+
+            <TextView
+                android:id="@+id/txtFontValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="100%" />
+
+            <SeekBar
+                android:id="@+id/seekFont"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="题面字体大小（相对全局）" />
+
+            <TextView
+                android:id="@+id/txtQuestionFontValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="100%" />
+
+            <SeekBar
+                android:id="@+id/seekQuestionFont"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="顶部安全偏移（刘海屏）"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTopOffsetValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="24 dp" />
+
+            <SeekBar
+                android:id="@+id/seekTopOffset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="80" />
+
+            <Button
+                android:id="@+id/btnResetFonts"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="恢复默认字体"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+        </LinearLayout>
+
+        <!-- 主题与背景 -->
+        <LinearLayout
+            android:id="@+id/sectionTheme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="主题"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/groupTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioButton
+                    android:id="@+id/radioThemeSoft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="柔和（默认，柔光渐变）" />
+
+                <RadioButton
+                    android:id="@+id/radioThemeVivid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="鲜艳（多彩撞色）" />
+
+                <RadioButton
+                    android:id="@+id/radioThemeSimple"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="简约（黑白）" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="自定义背景"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnPickMainBg"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="更换主界面背景"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnPickQuizBg"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="更换答题界面背景"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnResetBg"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/danger_btn"
+                android:stateListAnimator="@null"
+                android:text="恢复默认背景"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Switch
+                android:id="@+id/switchAutoBg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="自动切换背景"
+                android:textColor="?attr/textColorCustom" />
+
+            <RadioGroup
+                android:id="@+id/groupAutoInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioInterval30"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="30秒" />
+
+                <RadioButton
+                    android:id="@+id/radioInterval60"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="1分钟" />
+
+                <RadioButton
+                    android:id="@+id/radioInterval300"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="5分钟" />
+            </RadioGroup>
+
+            <Switch
+                android:id="@+id/switchDecor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="背景小物件"
+                android:textColor="?attr/textColorCustom" />
+
+            <RadioGroup
+                android:id="@+id/groupDecorKind"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioDecorDots"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="圆点" />
+
+                <RadioButton
+                    android:id="@+id/radioDecorStars"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="星星" />
+
+                <RadioButton
+                    android:id="@+id/radioDecorBubbles"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="气泡" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/txtDecorDensity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="小物件密度 40%" />
+
+            <SeekBar
+                android:id="@+id/seekDecorDensity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100" />
+        </LinearLayout>
+
+        <!-- 语音朗读 -->
+        <LinearLayout
+            android:id="@+id/sectionSpeech"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Switch
+                android:id="@+id/switchAutoSpeak"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="进入新题时自动朗读"
+                android:textColor="?attr/textColorCustom" />
+
+            <Switch
+                android:id="@+id/switchUseOfflineTts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="使用内置离线神经语音（推荐）"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnTtsEngine"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="发音引擎：自动"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:id="@+id/txtTtsCurrent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="当前语音：检测中…"
+                android:textColor="?attr/textSubColor"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtTtsRateValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="朗读语速 1.0×" />
+
+            <SeekBar
+                android:id="@+id/seekTtsRate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="150" />
+
+            <TextView
+                android:id="@+id/txtSpeakDelayValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="发音前等待 300 毫秒" />
+
+            <SeekBar
+                android:id="@+id/seekSpeakDelay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="20" />
+
+            <Switch
+                android:id="@+id/switchTtsQualityFirst"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="高质量网络语音（需联网）"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnTestSpeak"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="测试发音"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+        </LinearLayout>
+
+        <!-- 词库与词条 -->
+        <LinearLayout
+            android:id="@+id/sectionLexicon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnManageWords"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="新增词 / 修改词管理"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnRestoreHidden"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="恢复隐藏词"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+        </LinearLayout>
+
+        <!-- 导入导出 -->
+        <LinearLayout
+            android:id="@+id/sectionData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnImportAuto"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/accent_btn"
+                android:drawableLeft="@drawable/ic_export"
+                android:drawablePadding="10dp"
+                android:text="导入（自动识别文件）"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/txtModelStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="语音模型：未加载（导入「语音模型包.zip」后可发音）"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnExportWeights"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_chart"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="导出单词权重"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnExportModified"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_edit"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="导出修改词 / 新增词"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnExportHistory"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_history"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="导出历史记录"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <Button
+                android:id="@+id/btnExportAll"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:drawableLeft="@drawable/ic_export"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="导出全部数据（迁移）"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="导入时会自动识别：单词权重 / 修改词 / 历史 / 全部数据 / 语音模型包。"
+                android:textColor="?attr/textSubColor"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 关于 -->
+        <LinearLayout
+            android:id="@+id/sectionAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnOpenManual"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="使用说明"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:id="@+id/txtAboutVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="速记单词 v2.1.0"
+                android:textColor="?attr/textSubColor"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 480×640 等小屏：收紧页边距，给内容留更多空间 -->
+    <dimen name="page_padding">10dp</dimen>
+</resources>

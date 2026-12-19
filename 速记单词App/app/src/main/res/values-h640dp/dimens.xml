@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 矮屏（约 640dp 高）：收紧页边距 -->
+    <dimen name="page_padding">10dp</dimen>
+</resources>

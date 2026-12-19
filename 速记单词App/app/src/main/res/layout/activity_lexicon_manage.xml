@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="词库修改管理"
+            android:textColor="?attr/textColorCustom"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="这里只列出你新增或修改过的词条。导出后可导入到其他设备，按英文词合并。"
+            android:textColor="?attr/textSubColor"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnRestoreHiddenManage"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/chip_bg"
+            android:stateListAnimator="@null"
+            android:text="恢复隐藏词"
+            android:textAllCaps="false"
+            android:textColor="?attr/textColorCustom" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnExportModified"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/accent_btn"
+                android:stateListAnimator="@null"
+                android:text="导出修改"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnImportModified"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="导入合并"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtModifiedCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="共 0 条"
+            android:textColor="?attr/textSubColor" />
+
+        <ListView
+            android:id="@+id/lstModified"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:divider="@null"
+            android:dividerHeight="6dp" />
+
+    </LinearLayout>
+</FrameLayout>

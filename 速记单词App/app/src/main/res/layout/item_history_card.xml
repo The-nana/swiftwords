@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/card_bg"
+    android:clickable="true"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/itemCardName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2026-12-16 20:15:03"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/itemCardSub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="原形辨析"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/itemCardRetest"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/chip_bg"
+            android:minWidth="72dp"
+            android:stateListAnimator="@null"
+            android:text="重测"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorAccentCustom"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/itemCardStats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:lineSpacingExtra="2dp"
+        android:textColor="?attr/textSubColor"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/itemCardPreview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="3dp"
+        android:textColor="?attr/textColorCustom"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/itemCardWrong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="?attr/dangerColor"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/itemCardHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="点击查看本轮全部单词  ▾"
+        android:textColor="?attr/colorAccentCustom"
+        android:textSize="12sp" />
+
+</LinearLayout>

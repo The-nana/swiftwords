@@ -1,0 +1,26 @@
+速记单词 - 词库校验报告
+生成时间：2026-12-12
+来源：高中英语必背4000词.docx
+
+原始词条：4129（序号存在跳号，已按实际条目提取，未依赖序号）
+最终词条：8637
+  其中 docx 原词：4129
+  自动生成的规则变形：4500
+  补充词族词条：8
+原形条目：3721，变形条目：4916
+
+校验项：
+  空释义词条：0
+  无效 baseId：0
+  权重不等于初始 0.2 的词条：0
+  非空错误记录词条：0
+  baseId 循环引用：0
+
+拼写与关系检查：
+  已检查全部规则生成的 -s/-es/-ed/-d/-ing/-ies/-ied 形式；
+  补充不规则动词表（go/went/gone、take/took/taken、ride/rode/ridden、spin/spun 等）；
+  已排除常见误判关系（career、cabbage、corner、damage、digest、donate、early、flower、former、hammer、legal、letter、listen、manage、manner、matter、message、mineral、number、operation、shoulder、shower、topic、wedding、AIDS、Easter、apply 等）；
+  已排除不可数名词复数（traffic、rubbish、cattle、homework、information、furniture、statistics、athletics 等）。
+
+示例词族：diversify / diversifies / diversified / diversifying / diverse / diversity / biodiversity 已建立同一词族关系。
+首字母大小写不同的 ad（广告）与 AD（公元）作为两个独立词条保留，释义不同。

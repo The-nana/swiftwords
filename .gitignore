@@ -1,0 +1,22 @@
+# 构建与临时文件
+_temp/
+*.pyc
+__pycache__/
+*.class
+
+# 打包输出（APK / 模型包体量大，单独交付）
+打包输出/*.apk
+打包输出/*.zip
+
+# 语音模型二进制（单独 zip 交付）
+速记单词App/app/src/main/assets/tts_model/
+
+# 第三方库二进制（如需完整源码可自行下载，见安装与环境说明.txt）
+速记单词App/app/libs/*.aar
+速记单词App/app/libs/*.jar
+
+# Android/IDE
+.gradle/
+.idea/
+local.properties
+*.iml

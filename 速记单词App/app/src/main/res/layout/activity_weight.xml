@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="词库"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAddWord"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/accent_btn"
+                android:minWidth="88dp"
+                android:stateListAnimator="@null"
+                android:text="＋ 新增"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <AutoCompleteTextView
+            android:id="@+id/edtWeightSearch"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/input_bg"
+            android:completionThreshold="1"
+            android:dropDownSelector="@drawable/dropdown_selector"
+            android:dropDownVerticalOffset="4dp"
+            android:hint="@string/search_hint"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:popupBackground="@drawable/dropdown_bg"
+            android:popupElevation="6dp"
+            android:singleLine="true"
+            android:textColor="?attr/textColorCustom"
+            android:textColorHint="?attr/textSubColor" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBaseWords"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_selected"
+                android:stateListAnimator="@null"
+                android:text="原形"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnVariantWords"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="变形"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtLibStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?attr/textSubColor"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnDisplayOptions"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/chip_bg"
+            android:stateListAnimator="@null"
+            android:text="显示项：音标 / 翻译 / 例句 / 近义词 / 反义词 / 偏义 / 曾错词  ▾"
+            android:textAllCaps="false"
+            android:textColor="?attr/textColorCustom" />
+
+        <Button
+            android:id="@+id/btnResetWeights"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/danger_btn"
+            android:stateListAnimator="@null"
+            android:text="重置全部权重为 0.5"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
+        <ListView
+            android:id="@+id/lstWeights"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@null"
+            android:dividerHeight="6dp"
+            android:clipToPadding="false"
+            android:fastScrollEnabled="true"
+            android:fastScrollThumbDrawable="@drawable/fastscroll_thumb"
+            android:paddingLeft="8dp"
+            android:scrollbarSize="4dp"
+            android:scrollbarThumbVertical="@drawable/fastscroll_thumb" />
+
+    </LinearLayout>
+</FrameLayout>

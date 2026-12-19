@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/page_padding">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="实验室"
+            android:textColor="?attr/textColorCustom"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="内置离线神经语音的进阶玩法，需要开启「使用内置离线神经语音」。"
+            android:textColor="?attr/textSubColor"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtLabEngine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/card_tile"
+            android:padding="12dp"
+            android:text="引擎信息：检测中…"
+            android:textColor="?attr/textColorCustom"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="词间停顿密度（越小读得越连贯）"
+            android:textColor="?attr/textSubColor"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtLabSilenceValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="停顿 0.20"
+            android:textColor="?attr/textColorCustom"
+            android:textSize="15sp" />
+
+        <SeekBar
+            android:id="@+id/seekLabSilence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100" />
+
+        <Button
+            android:id="@+id/btnLabApplySilence"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/chip_bg"
+            android:stateListAnimator="@null"
+            android:text="用当前停顿试听：Hello world."
+            android:textAllCaps="false"
+            android:textColor="?attr/textColorCustom" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="任意文本朗读"
+            android:textColor="?attr/textSubColor"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/edtLabText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/input_bg"
+            android:gravity="top|start"
+            android:hint="输入英文，如 The quick brown fox jumps over the lazy dog."
+            android:inputType="textMultiLine"
+            android:minHeight="72dp"
+            android:padding="10dp"
+            android:textColor="?attr/textColorCustom"
+            android:textColorHint="?attr/textSubColor"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnLabSpeakText"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/accent_btn"
+            android:text="朗读文本"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnLabExportWav"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/chip_bg"
+            android:stateListAnimator="@null"
+            android:text="把文本导出为 WAV 音频"
+            android:textAllCaps="false"
+            android:textColor="?attr/textColorCustom" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="说明：实验室使用随软件内置的语音模型，音色为单一 en-US 音色，不可切换；语速在「语音朗读」里调。语音识别、降噪、音频打标等功能需要额外模型，暂未内置。"
+            android:textColor="?attr/textSubColor"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>

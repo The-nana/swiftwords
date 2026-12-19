@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>速记单词 使用说明</title>
+<style>
+  :root{
+    --indigo:#3F4FA8; --indigo2:#6C7BF5; --ink:#2F333D; --sub:#6B7080;
+    --line:#E5E2F0; --bg:#F7F4FB; --card:#FFFFFF; --soft:#EEF0FF; --warn:#E86A73;
+  }
+  *{box-sizing:border-box;}\n  html,body{overflow-x:hidden;}
+  body{
+    margin:0; padding:14px; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.65; font-size:15px; overflow-wrap:anywhere; word-break:break-word;
+  }
+  .wrap{max-width:780px; margin:0 auto;}
+  .hero{
+    background:linear-gradient(135deg,#6C7BF5,#8E9AFF 55%,#F6B6C8);
+    color:#fff; border-radius:22px; padding:22px 20px; margin-bottom:14px;
+  }
+  .hero h1{margin:0; font-size:26px; letter-spacing:.5px;}
+  .hero p{margin:6px 0 0; font-size:13px; opacity:.92;}
+  .card{
+    background:var(--card); border-radius:18px; padding:18px 18px 8px;
+    margin-bottom:14px; box-shadow:0 6px 20px rgba(63,79,168,.06);
+  }
+  .quick{
+    border-left:4px solid var(--indigo); background:var(--soft);
+    border-radius:12px; padding:12px 14px; margin:0 0 6px; font-size:14px;
+  }
+  .quick b{color:var(--indigo);}
+  h2{
+    font-size:17px; color:var(--indigo); margin:18px 0 8px; padding-left:10px;
+    border-left:4px solid var(--indigo); line-height:1.35;
+  }
+  h2:first-child{margin-top:4px;}
+  p{margin:6px 0 10px; overflow-wrap:anywhere;}
+  ul{margin:6px 0 12px; padding-left:20px;}
+  li{margin:4px 0; overflow-wrap:anywhere;}
+  .kv{color:var(--sub);}
+  .strong{font-weight:700;}
+  .accent{color:var(--indigo); font-weight:700;}
+  .red{color:#C00000; font-weight:700;}
+  .tableWrap{width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 12px;}
+  table{width:100%; min-width:0; border-collapse:collapse; font-size:13.5px;}
+  th{background:var(--indigo); color:#fff; text-align:left; padding:9px 10px; font-weight:600;}
+  td{border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top; word-break:break-word; overflow-wrap:anywhere;}
+  tr:nth-child(even) td{background:#F6F7FF;}
+  .pill{
+    display:inline-block; padding:1px 8px; border-radius:999px; background:var(--soft);
+    color:var(--indigo); font-size:12px; font-weight:600;
+  }
+  .note{
+    background:#FFF7E8; border-left:4px solid #F2A65A; border-radius:10px;
+    padding:9px 12px; color:#6B4A1E; font-size:13.5px; margin:8px 0 12px;
+  }
+  .steps{counter-reset:s; list-style:none; padding-left:0;}
+  .steps li{counter-increment:s; margin:7px 0; padding-left:32px; position:relative;}
+  .steps li:before{
+    content:counter(s); position:absolute; left:0; top:1px; width:22px; height:22px;
+    border-radius:50%; background:var(--indigo); color:#fff; font-size:12px;
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  code{background:#F1F2FA; border-radius:5px; padding:1px 5px; font-size:.92em;}
+  .footer{text-align:center; color:var(--sub); font-size:12px; padding:6px 0 24px;}
+  @media (max-width:420px){
+    body{padding:10px; font-size:14.5px;}
+    .hero{padding:18px 16px; border-radius:18px;}
+    .hero h1{font-size:23px;}
+    .card{padding:15px 14px 6px; border-radius:16px;}
+    table{font-size:12.5px;}
+    th,td{padding:7px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>速记单词 · 使用说明</h1>
+    <p>版本 2.2.0 · 安卓 5.0 及以上</p>
+  </div>
+
+  <div class="card">
+    <div class="quick">
+      <b>快速上手：</b>选模块 → 选时长或题量 → 输入答案点「确定」，看答案后点「下一题」。
+    </div>
+
+    <h2>一、安装与升级</h2>
+    <ul>
+      <li>把 <code>速记单词_v2.2.0.apk</code> 传到手机安装；v2.2.0 可直接覆盖 v1.2～v2.0，权重与历史保留。</li>
+      <li>旧版 v1.0/v1.1 需先在「设置 → 导入导出」导出全部数据，卸载后装新版再导入。</li>
+    </ul>
+
+    <h2>二、功能模块</h2>
+    <ul>
+      <li><span class="strong">原形辨析：</span>看英文写中文；答案框下方同时列出该词的变形与翻译。</li>
+      <li><span class="strong">变形辨析：</span>看变形词写中文，可点「显示原型」。</li>
+      <li><span class="strong">中译英：</span>看中文写英文，输入英文同义词也判对；不计权重。</li>
+      <li><span class="strong">历史记录：</span>练习天数、今日复习、日期分组、词库式卡片、逐词重测。</li>
+      <li><span class="strong">词库：</span>原形/变形切换、搜索、编辑、新增与删除。</li>
+      <li><span class="strong">使用说明：</span>本页面。</li>
+    </ul>
+
+    <h2>三、答题与判题</h2>
+    <ul>
+      <li>选 1/2/5/10/20 分钟或 10/20/50/100 题，也可自定义；「我不会」直接看答案。</li>
+      <li>判对：完全一致、包含关系、中文近义词、补充偏义都算对；中译英还接受英文同义词，如题面「选择」答 option 或 choose 均可。</li>
+      <li>答案卡片：正确翻译按词性换行，下面接中文近义词 / 反义词；中译英另列英文同义词；偏义用<span class="red">红色虚线下划线</span>标出，也参与判题；例句英文一行、中文一行。</li>
+      <li>中途退出：左上齿轮 →「退出测试」，可继续或结束。</li>
+    </ul>
+
+    <h2>四、权重规则</h2>
+    <p>初始 0.5；答对 ×0.8，答错 +剩余×50%，不会 +剩余×60%，显示原型 +剩余×20%，超时每 3 秒 +剩余×5%。范围 0～1，越大越易抽到；抽过的词冷却 1～2 轮。中译英与重测不计权重。</p>
+
+    <h2>五、历史记录</h2>
+    <ul>
+      <li>顶部黄色卡片：左侧大字显示已练习天数（按有记录的日期计），右侧点「今日复习」按艾宾浩斯 1/2/4/7/15/30 天往前找记录，日期倒序排列，重测记录不参与；蓝底卡片表示今日复习。</li>
+      <li>卡片按类型着色：原形淡蓝、变形淡黄、中译英淡绿、中断淡红、重测白色；简约主题下背景均白，仅中断用红字。中断记录仍保留。</li>
+      <li>点卡片看本轮全部单词，可下拉切换「全部 / 正确 / 错误 / 不会 / 曾错词」；日期组与卡片右上角均可重测，直接测全部词、不计权重。</li>
+    </ul>
+
+    <h2>六、词库</h2>
+    <ul>
+      <li>切换原形/变形；点卡片右上角铅笔编辑，可改释义、例句、音标、权重、曾填错内容，也可删除。</li>
+      <li>删除内置词是隐藏，可在「设置 → 词库与词条 → 恢复隐藏词」恢复；删除新增词则彻底移除。</li>
+      <li>「显示项」可勾选音标 / 翻译 / 例句 / 近义词 / 反义词 / 偏义 / 曾错词；左侧快速滚动条触发范围很小。</li>
+      <li>源词 4129 条，自动补全变形后约 8600+ 条。</li>
+    </ul>
+
+    <h2>七、设置</h2>
+    <p>设置分为二级界面：常规、主题与背景、语音朗读、词库与词条、导入导出、实验室、关于。</p>
+    <ul>
+      <li><span class="strong">常规：</span>全局字体 20%～500%、题面字号 50%～300%、顶部安全偏移、恢复默认。</li>
+      <li><span class="strong">主题与背景：</span>柔和 / 鲜艳 / 简约；主界面与答题页背景可分别选图，自动切换与背景小物件。</li>
+      <li><span class="strong">语音朗读：</span>自动朗读、内置离线神经语音开关、音色、语速 0.5～2.0×、发音前等待、高质量网络语音、测试发音。</li>
+      <li><span class="strong">导入导出：</span>四种数据交换：单词权重（含新增词）、修改词与新增词（不含权重）、历史记录、全部数据迁移。</li>
+      <li><span class="strong">实验室：</span>内置语音的进阶玩法：停顿密度、任意文本朗读、导出 WAV、引擎信息。</li>
+    </ul>
+
+    <h2>八、发音</h2>
+    <p>内置离线神经语音（Piper lessac-medium int8，en-US）为可选模型包，需从「设置 → 导入导出 → 导入」加载「速记单词_语音模型包.zip」后使用；未加载时自动用系统语音引擎，发音不受影响。音色为单一 en-US 音色，不可切换。没声音时先调大媒体音量，再点「测试发音」。</p>
+
+    <div class="footer">速记单词 v2.2.0 · 祝你背词顺利</div>
+  </div>
+</div>
+</div>
+</body>
+</html>
+
+
+
+
+

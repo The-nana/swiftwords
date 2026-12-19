@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 去掉 Material 默认的按钮投影/按下抬升动画 -->
+    <style name="NoShadowButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <style name="AppTheme_Soft" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_soft</item>
+        <item name="android:colorAccent">#7C8CF8</item>
+        <item name="android:buttonStyle">@style/NoShadowButton</item>
+        <item name="bgColor">#F7F4FB</item>
+        <item name="cardColor">#FFFFFF</item>
+        <item name="textColorCustom">#384259</item>
+        <item name="textSubColor">#7B8398</item>
+        <item name="colorAccentCustom">#8E9AFF</item>
+        <item name="secondAccent">#F6B6C8</item>
+        <item name="dangerColor">#E86A73</item>
+        <item name="okColor">#3FAE8C</item>
+        <item name="lineColor">#E5E2F0</item>
+        <item name="android:navigationBarColor">#FBF9FF</item>
+        <item name="android:statusBarColor">#B9C0FA</item>
+    </style>
+
+    <style name="AppTheme_Vivid" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_vivid</item>
+        <item name="android:colorAccent">#FF5A5F</item>
+        <item name="android:buttonStyle">@style/NoShadowButton</item>
+        <item name="bgColor">#FFF6ED</item>
+        <item name="cardColor">#FFFFFF</item>
+        <item name="textColorCustom">#3B2C3A</item>
+        <item name="textSubColor">#7A6570</item>
+        <item name="colorAccentCustom">#FF6B6B</item>
+        <item name="secondAccent">#4DCCBD</item>
+        <item name="dangerColor">#E63946</item>
+        <item name="okColor">#18A558</item>
+        <item name="lineColor">#FFD9C8</item>
+        <item name="android:navigationBarColor">#FFF1E6</item>
+        <item name="android:statusBarColor">#FF8A80</item>
+    </style>
+
+    <style name="AppTheme_Simple" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:colorAccent">#111111</item>
+        <item name="android:buttonStyle">@style/NoShadowButton</item>
+        <item name="bgColor">#FFFFFF</item>
+        <item name="cardColor">#FFFFFF</item>
+        <item name="textColorCustom">#111111</item>
+        <item name="textSubColor">#666666</item>
+        <item name="colorAccentCustom">#222222</item>
+        <item name="secondAccent">#888888</item>
+        <item name="dangerColor">#B00020</item>
+        <item name="okColor">#17693A</item>
+        <item name="lineColor">#CCCCCC</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:statusBarColor">#222222</item>
+    </style>
+</resources>
