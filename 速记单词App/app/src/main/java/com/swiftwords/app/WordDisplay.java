@@ -58,6 +58,27 @@ public final class WordDisplay {
         showOptions(c, false, onChanged);
     }
 
+    /** 历史主列表专用显示项：仅翻译 / 曾错词 / 例句，独立于卡片内弹窗的记忆。 */
+    public static void showHistoryMainOptions(final Context c, final Runnable onChanged) {
+        final boolean[] state = new boolean[]{
+                Prefs.histMainMeaning(c),
+                Prefs.histMainWrong(c),
+                Prefs.histMainExample(c)
+        };
+        new AlertDialog.Builder(c)
+                .setTitle("显示项")
+                .setMultiChoiceItems(new CharSequence[]{"翻译", "曾错词", "例句"}, state,
+                        (dialog, which, isChecked) -> state[which] = isChecked)
+                .setPositiveButton("完成", (dialog, which) -> {
+                    Prefs.setHistMainMeaning(c, state[0]);
+                    Prefs.setHistMainWrong(c, state[1]);
+                    Prefs.setHistMainExample(c, state[2]);
+                    if (onChanged != null) onChanged.run();
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
     /** 例句块：英文（斜体）+ 中文译文 + 近义词 + 反义词 + 偏义（虚线）。 */
     public static CharSequence example(Context c, Word w, Word base, boolean[] opt) {
         Word source = null;

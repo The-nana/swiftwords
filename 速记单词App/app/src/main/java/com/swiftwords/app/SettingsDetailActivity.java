@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.SeekBar;
 import android.widget.Switch;
@@ -41,6 +42,71 @@ public class SettingsDetailActivity extends BaseActivity {
         setupSpeech();
         setupLexicon();
         setupData();
+        setupIdle();
+    }
+
+    private void setupIdle() {
+        Switch sw = findViewById(R.id.switchIdleEnabled);
+        final EditText delay = findViewById(R.id.edtIdleDelay);
+        final EditText step = findViewById(R.id.edtIdleStep);
+        final EditText percent = findViewById(R.id.edtIdlePercent);
+        final EditText maxSteps = findViewById(R.id.edtIdleMaxSteps);
+        final TextView summary = findViewById(R.id.txtIdleSummary);
+
+        sw.setChecked(Prefs.idleEnabled(this));
+        delay.setText(String.valueOf(Prefs.idleDelayMs(this) / 1000));
+        step.setText(String.valueOf(Prefs.idleStepMs(this) / 1000));
+        percent.setText(String.valueOf(Prefs.idleStepPercent(this)));
+        maxSteps.setText(String.valueOf(Prefs.idleMaxSteps(this)));
+
+        android.widget.CompoundButton.OnCheckedChangeListener swListener = (b, checked) -> {
+            Prefs.setIdleEnabled(this, checked);
+            refreshIdleSummary(summary);
+        };
+        sw.setOnCheckedChangeListener(swListener);
+
+        android.text.TextWatcher watcher = new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            public void afterTextChanged(android.text.Editable s) {
+                commitIdleValue(delay, true);
+                commitIdleValue(step, true);
+                commitIdleValue(percent, false);
+                commitIdleValue(maxSteps, false);
+                refreshIdleSummary(summary);
+            }
+        };
+        delay.addTextChangedListener(watcher);
+        step.addTextChangedListener(watcher);
+        percent.addTextChangedListener(watcher);
+        maxSteps.addTextChangedListener(watcher);
+        refreshIdleSummary(summary);
+    }
+
+    private void commitIdleValue(EditText field, boolean seconds) {
+        String s = field.getText().toString().trim();
+        if (s.isEmpty()) return;
+        try {
+            int v = Integer.parseInt(s);
+            if (field == findViewById(R.id.edtIdleDelay)) Prefs.setIdleDelayMs(this, (int) (v * 1000L));
+            else if (field == findViewById(R.id.edtIdleStep)) Prefs.setIdleStepMs(this, (int) (v * 1000L));
+            else if (field == findViewById(R.id.edtIdlePercent)) Prefs.setIdleStepPercent(this, v);
+            else if (field == findViewById(R.id.edtIdleMaxSteps)) Prefs.setIdleMaxSteps(this, v);
+        } catch (NumberFormatException ignored) {
+        }
+    }
+
+    private void refreshIdleSummary(TextView summary) {
+        if (summary == null) return;
+        summary.setText("当前：答一道题停留超过 "
+                + Prefs.idleDelayMs(this) / 1000 + " 秒后，每隔 "
+                + Prefs.idleStepMs(this) / 1000 + " 秒增加剩余权重的 "
+                + Prefs.idleStepPercent(this) + "%（上限 " + Prefs.idleMaxSteps(this) + " 次）"
+                + (Prefs.idleEnabled(this) ? " · 已启用" : " · 已关闭"));
     }
 
     private void applyCategory() {

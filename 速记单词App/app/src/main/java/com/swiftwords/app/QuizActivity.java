@@ -335,12 +335,17 @@ public class QuizActivity extends BaseActivity {
 
     private void applyIdleWeight() {
         if (answeredCurrent || current == null || finished || noWeight()) return;
+        if (!Prefs.idleEnabled(this)) return;
+        long delayMs = Prefs.idleDelayMs(this);
+        long stepMs = Prefs.idleStepMs(this);
+        int maxSteps = Prefs.idleMaxSteps(this);
+        double stepPercent = Prefs.idleStepPercent(this) / 100.0;
         long elapsed = System.currentTimeMillis() - questionStartTime;
-        if (elapsed <= 10_000) return;
-        int steps = (int) ((elapsed - 10_000) / 3_000);
+        if (elapsed <= delayMs) return;
+        int steps = (int) ((elapsed - delayMs) / stepMs);
         boolean changed = false;
-        while (idleSteps < steps && idleSteps < 6) {
-            double inc = (1 - startWeight) * 0.05;
+        while (idleSteps < steps && idleSteps < maxSteps) {
+            double inc = (1 - startWeight) * stepPercent;
             current.weight = Math.min(1, current.weight + inc);
             idleSteps++;
             changed = true;

@@ -81,7 +81,7 @@
             android:layout_marginTop="6dp"
             android:background="@drawable/chip_bg"
             android:stateListAnimator="@null"
-            android:text="显示项：音标 / 翻译 / 例句 / 近义词 / 反义词 / 偏义 / 曾错词  ▾"
+            android:text="显示项：翻译 / 曾错词 / 例句  ▾"
             android:textAllCaps="false"
             android:textColor="?attr/textColorCustom"
             android:textSize="12sp" />

@@ -91,7 +91,7 @@ public class HistoryActivity extends BaseActivity {
         });
 
         Button display = findViewById(R.id.btnHistoryDisplay);
-        display.setOnClickListener(v -> WordDisplay.showOptions(this, true, () -> adapter.notifyDataSetChanged()));
+        display.setOnClickListener(v -> WordDisplay.showHistoryMainOptions(this, () -> adapter.notifyDataSetChanged()));
 
         refresh();
     }
@@ -346,14 +346,15 @@ public class HistoryActivity extends BaseActivity {
         rv.findViewById(R.id.btnRoundRetest).setOnClickListener(x -> retestWords(d.words));
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setView(rv)
-                .show();
-        rv.findViewById(R.id.btnRoundClose).setOnClickListener(x -> dialog.dismiss());
-        // 长释义需要足够宽度；按钮已在布局底部，固定高度让列表与按钮对齐稳定。
+                .create();
+        // 长释义需要足够宽度。放在 show 之前设定，避免列表首帧按默认宽度绘制导致卡片忽宽忽窄。
         android.view.Window win = dialog.getWindow();
         if (win != null) {
             android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
             win.setLayout((int) (dm.widthPixels * 0.95f), (int) (dm.heightPixels * 0.88f));
         }
+        dialog.show();
+        rv.findViewById(R.id.btnRoundClose).setOnClickListener(x -> dialog.dismiss());
     }
 
     private class RoundWordAdapter extends BaseAdapter {
@@ -408,32 +409,37 @@ public class HistoryActivity extends BaseActivity {
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             View v = convertView;
-            if (v == null) v = getLayoutInflater().inflate(R.layout.item_word, parent, false);
+            if (v == null) v = getLayoutInflater().inflate(R.layout.item_round_word, parent, false);
             Word w = data.get(position);
             boolean[] opt = WordDisplay.checked(HistoryActivity.this);
-            ((TextView) v.findViewById(R.id.itemWordName)).setText(w.word + "  " + marks.get(position));
-            TextView phonetic = v.findViewById(R.id.itemWordPhonetic);
+            ((TextView) v.findViewById(R.id.itemRwName)).setText(w.word);
+            // 结果标记独立成右对齐列，不跟单词拼接，避免不同词长导致标记位置错乱。
+            TextView mark = v.findViewById(R.id.itemRwMark);
+            String mk = marks.get(position);
+            mark.setText(mk);
+            mark.setTextColor("✓".equals(mk) ? ViewUtil.resolveColor(HistoryActivity.this, R.attr.okColor)
+                    : ("✗".equals(mk) ? ViewUtil.resolveColor(HistoryActivity.this, R.attr.dangerColor)
+                    : ViewUtil.resolveColor(HistoryActivity.this, R.attr.textSubColor)));
+            TextView phonetic = v.findViewById(R.id.itemRwPhonetic);
             String ph = w.phonetic == null ? "" : w.phonetic.trim();
             if (!opt[0] || ph.isEmpty()) phonetic.setVisibility(View.GONE);
             else {
                 phonetic.setVisibility(View.VISIBLE);
                 phonetic.setText(ph);
             }
-            v.findViewById(R.id.itemWordWeight).setVisibility(View.GONE);
-            v.findViewById(R.id.itemWordEdit).setVisibility(View.GONE);
-            TextView meaning = v.findViewById(R.id.itemWordMeaning);
+            TextView meaning = v.findViewById(R.id.itemRwMeaning);
             if (opt[1]) {
                 meaning.setVisibility(View.VISIBLE);
                 meaning.setText(w.meaningDisplay());
             } else meaning.setVisibility(View.GONE);
-            TextView example = v.findViewById(R.id.itemWordExample);
+            TextView example = v.findViewById(R.id.itemRwExample);
             CharSequence ex = WordDisplay.example(HistoryActivity.this, w, null, opt);
             if (ex == null) example.setVisibility(View.GONE);
             else {
                 example.setVisibility(View.VISIBLE);
                 example.setText(ex);
             }
-            TextView wrong = v.findViewById(R.id.itemWordWrong);
+            TextView wrong = v.findViewById(R.id.itemRwWrong);
             CharSequence wr = opt[6] ? WordDisplay.wrong(w) : null;
             if (wr == null) wrong.setVisibility(View.GONE);
             else {
@@ -558,7 +564,10 @@ public class HistoryActivity extends BaseActivity {
                 + " · 完成 " + h.total + " 题 · 用时 " + Prefs.formatSeconds(h.seconds));
 
         Detail d = parseDetail(h.detail);
-        boolean[] opt = WordDisplay.checked(this);
+        // 历史主列表使用独立显示项（与卡片内弹窗不互通）。
+        boolean showMeaning = Prefs.histMainMeaning(this);
+        boolean showExample = Prefs.histMainExample(this);
+        boolean showWrong = Prefs.histMainWrong(this);
         SpannableStringBuilder sb = new SpannableStringBuilder();
         int shown = 0;
         for (String wordName : d.words) {
@@ -567,15 +576,19 @@ public class HistoryActivity extends BaseActivity {
             if (w == null) continue;
             if (sb.length() > 0) sb.append("\n");
             sb.append(w.word);
-            if (opt[1]) sb.append("  ").append(w.meaningDisplay());
-            if (opt[5]) WordDisplay.appendSupplement(sb, w, true);
+            if (showMeaning) sb.append("  ").append(w.meaningDisplay());
+            if (showExample && w.hasExample()) {
+                sb.append("\n   例句：").append(w.exampleSentence());
+                String cn = w.exampleTranslationText();
+                if (!cn.isEmpty()) sb.append("\n   ").append(cn);
+            }
             shown++;
         }
         if (d.words.size() > shown) sb.append("\n…点击查看全部 ").append(String.valueOf(d.words.size())).append(" 个单词");
         if (sb.length() == 0) sb.append("本轮没有单词明细");
         preview.setText(sb);
 
-        CharSequence wr = opt[6] ? joinWrong(d.wrong) : null;
+        CharSequence wr = showWrong ? joinWrong(d.wrong) : null;
         if (wr == null) wrong.setVisibility(View.GONE);
         else {
             wrong.setVisibility(View.VISIBLE);

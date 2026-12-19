@@ -884,6 +884,11 @@ public class Db extends SQLiteOpenHelper {
             settings.put("fontScale", Prefs.fontScale(appContext));
             settings.put("questionFontScale", Prefs.questionFontScale(appContext));
             settings.put("idleCap", Prefs.idleCap(appContext));
+            settings.put("idleEnabled", Prefs.idleEnabled(appContext));
+            settings.put("idleDelayMs", Prefs.idleDelayMs(appContext));
+            settings.put("idleStepMs", Prefs.idleStepMs(appContext));
+            settings.put("idleStepPercent", Prefs.idleStepPercent(appContext));
+            settings.put("idleMaxSteps", Prefs.idleMaxSteps(appContext));
             settings.put("topOffset", Prefs.topOffset(appContext));
             settings.put("mainBgMode", Prefs.mainBgMode(appContext));
             settings.put("quizBgMode", Prefs.quizBgMode(appContext));
@@ -907,6 +912,9 @@ public class Db extends SQLiteOpenHelper {
             settings.put("showAntonyms", Prefs.showAntonyms(appContext));
             settings.put("showSupplements", Prefs.showSupplements(appContext));
             settings.put("showOnceWrong", Prefs.showOnceWrong(appContext));
+            settings.put("histMainMeaning", Prefs.histMainMeaning(appContext));
+            settings.put("histMainExample", Prefs.histMainExample(appContext));
+            settings.put("histMainWrong", Prefs.histMainWrong(appContext));
             settings.put("autoUpdate", Prefs.autoUpdate(appContext));
             root.put("settings", settings);
             JSONObject images = new JSONObject();
@@ -959,6 +967,12 @@ public class Db extends SQLiteOpenHelper {
                 Prefs.setFontScale(context, st.optInt("fontScale", 100));
                 Prefs.setQuestionFontScale(context, st.optInt("questionFontScale", 100));
                 Prefs.setIdleCap(context, st.optInt("idleCap", 30));
+                Prefs.setIdleEnabled(context, st.optBoolean("idleEnabled", true));
+                Prefs.setIdleDelayMs(context, st.optInt("idleDelayMs", 10000));
+                Prefs.setIdleStepMs(context, st.optInt("idleStepMs", 3000));
+                Prefs.setIdleStepPercent(context, st.optInt("idleStepPercent", 5));
+                // 旧备份没有 idleMaxSteps，用 idleCap/5 估算，保持历史行为一致。
+                Prefs.setIdleMaxSteps(context, st.optInt("idleMaxSteps", Math.max(1, st.optInt("idleCap", 30) / 5)));
                 Prefs.setTopOffset(context, st.optInt("topOffset", 24));
                 Prefs.setMainBgMode(context, st.optString("mainBgMode", "default"));
                 Prefs.setQuizBgMode(context, st.optString("quizBgMode", "default"));
@@ -982,6 +996,9 @@ public class Db extends SQLiteOpenHelper {
                 Prefs.setShowAntonyms(context, st.optBoolean("showAntonyms", true));
                 Prefs.setShowSupplements(context, st.optBoolean("showSupplements", true));
                 Prefs.setShowOnceWrong(context, st.optBoolean("showOnceWrong", false));
+                Prefs.setHistMainMeaning(context, st.optBoolean("histMainMeaning", true));
+                Prefs.setHistMainExample(context, st.optBoolean("histMainExample", false));
+                Prefs.setHistMainWrong(context, st.optBoolean("histMainWrong", false));
                 Prefs.setAutoUpdate(context, st.optBoolean("autoUpdate", true));
             }
             JSONObject imgs = root.optJSONObject("backgroundImages");

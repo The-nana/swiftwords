@@ -47,13 +47,59 @@ public class Prefs {
         sp(c).edit().putInt("topOffset", clamp(dp, 0, 80)).apply();
     }
 
+    // ---- 超时加权：答一道题停留过久会逐步提升该题权重 ----
+    /** 超时加权总开关。 */
+    public static boolean idleEnabled(Context c) {
+        return sp(c).getBoolean("idleEnabled", true);
+    }
+
+    public static void setIdleEnabled(Context c, boolean v) {
+        sp(c).edit().putBoolean("idleEnabled", v).apply();
+    }
+
+    /** 开始加权前的等待毫秒数（默认 10 秒）。 */
+    public static int idleDelayMs(Context c) {
+        return sp(c).getInt("idleDelayMs", 10000);
+    }
+
+    public static void setIdleDelayMs(Context c, int ms) {
+        sp(c).edit().putInt("idleDelayMs", clamp(ms, 1000, 300000)).apply();
+    }
+
+    /** 每次加权的间隔毫秒数（默认 3 秒）。 */
+    public static int idleStepMs(Context c) {
+        return sp(c).getInt("idleStepMs", 3000);
+    }
+
+    public static void setIdleStepMs(Context c, int ms) {
+        sp(c).edit().putInt("idleStepMs", clamp(ms, 500, 60000)).apply();
+    }
+
+    /** 每次增加「剩余权重」的百分比（默认 5%）。 */
+    public static int idleStepPercent(Context c) {
+        return sp(c).getInt("idleStepPercent", 5);
+    }
+
+    public static void setIdleStepPercent(Context c, int v) {
+        sp(c).edit().putInt("idleStepPercent", clamp(v, 1, 50)).apply();
+    }
+
+    /** 最多加权次数（默认 6 次）。 */
+    public static int idleMaxSteps(Context c) {
+        return sp(c).getInt("idleMaxSteps", 6);
+    }
+
+    public static void setIdleMaxSteps(Context c, int v) {
+        sp(c).edit().putInt("idleMaxSteps", clamp(v, 1, 20)).apply();
+    }
+
+    /** 兼容旧版本：累计上限百分比，仅用于导入旧备份。 */
     public static int idleCap(Context c) {
         return sp(c).getInt("idleCap", 30);
     }
 
     public static void setIdleCap(Context c, int v) {
-        // 固定规则：每 3 秒增加剩余权重的 5%，累计上限 30%（最多 6 次）。
-        sp(c).edit().putInt("idleCap", 30).apply();
+        sp(c).edit().putInt("idleCap", v).apply();
     }
 
     private static int clamp(int v, int lo, int hi) {
@@ -280,6 +326,31 @@ public class Prefs {
         int m = s / 60;
         int r = s % 60;
         return m + "分" + (r < 10 ? "0" : "") + r + "秒";
+    }
+
+    // ---- 历史主列表专用显示项（与卡片内弹窗的显示项相互独立） ----
+    public static boolean histMainMeaning(Context c) {
+        return sp(c).getBoolean("histMainMeaning", true);
+    }
+
+    public static void setHistMainMeaning(Context c, boolean v) {
+        sp(c).edit().putBoolean("histMainMeaning", v).apply();
+    }
+
+    public static boolean histMainExample(Context c) {
+        return sp(c).getBoolean("histMainExample", false);
+    }
+
+    public static void setHistMainExample(Context c, boolean v) {
+        sp(c).edit().putBoolean("histMainExample", v).apply();
+    }
+
+    public static boolean histMainWrong(Context c) {
+        return sp(c).getBoolean("histMainWrong", false);
+    }
+
+    public static void setHistMainWrong(Context c, boolean v) {
+        sp(c).edit().putBoolean("histMainWrong", v).apply();
     }
 
     /** 自动检查 GitHub 更新，默认开启。 */

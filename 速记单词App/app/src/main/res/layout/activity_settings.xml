@@ -92,6 +92,103 @@
                 android:text="恢复默认字体"
                 android:textAllCaps="false"
                 android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="超时加权（停留过久提升权重）"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Switch
+                android:id="@+id/switchIdleEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="启用超时加权"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="超过多少秒后开始加权（秒）"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtIdleDelay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/input_bg"
+                android:inputType="number"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="每隔多少秒加权一次（秒）"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtIdleStep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/input_bg"
+                android:inputType="number"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="每次增加剩余权重的百分比（%）"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtIdlePercent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/input_bg"
+                android:inputType="number"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="最多加权次数（次）"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edtIdleMaxSteps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/input_bg"
+                android:inputType="number"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="?attr/textColorCustom" />
+
+            <TextView
+                android:id="@+id/txtIdleSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="?attr/textSubColor"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <!-- 主题与背景 -->
@@ -507,9 +604,47 @@
                     android:id="@+id/txtAboutVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="v2.3.0"
+                    android:text="v2.4.0"
                     android:textColor="?attr/textSubColor"
                     android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="作者头像"
+                    android:src="@drawable/ic_author" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="作者：The_Nana"
+                        android:textColor="?attr/textColorCustom"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="感谢使用，欢迎在 GitHub 提出建议"
+                        android:textColor="?attr/textSubColor"
+                        android:textSize="12sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView

@@ -153,7 +153,7 @@ public class OfflineSpeech {
             throw new IOException("语音模型未加载，请在「设置 → 导入导出」导入语音模型包 ZIP");
         }
         if (!jar.exists() || jar.length() == 0) {
-            throw new IOException("语音运行时缺失，请重新导入 v2.3.0 语音模型包 ZIP");
+            throw new IOException("语音运行时缺失，请重新导入语音模型包 ZIP");
         }
         nativeLibrary(dir);
         return dir;
