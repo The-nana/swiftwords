@@ -903,6 +903,7 @@ public class Db extends SQLiteOpenHelper {
             settings.put("silenceScale", Prefs.silenceScale(appContext));
             settings.put("ttsEngine", Prefs.ttsEngine(appContext));
             settings.put("ttsVoice", Prefs.ttsVoice(appContext));
+            settings.put("ttsPitch", Prefs.ttsPitch(appContext));
             settings.put("ttsQualityFirst", Prefs.ttsQualityFirst(appContext));
             settings.put("useOfflineTts", Prefs.useOfflineTts(appContext));
             settings.put("showPhonetic", Prefs.showPhonetic(appContext));
@@ -987,6 +988,7 @@ public class Db extends SQLiteOpenHelper {
                 Prefs.setSilenceScale(context, (float) st.optDouble("silenceScale", 0.2));
                 Prefs.setTtsEngine(context, st.optString("ttsEngine", ""));
                 Prefs.setTtsVoice(context, st.optString("ttsVoice", ""));
+                Prefs.setTtsPitch(context, (float) st.optDouble("ttsPitch", 1.0));
                 Prefs.setTtsQualityFirst(context, st.optBoolean("ttsQualityFirst", true));
                 Prefs.setUseOfflineTts(context, st.optBoolean("useOfflineTts", true));
                 Prefs.setShowPhonetic(context, st.optBoolean("showPhonetic", true));

@@ -28,6 +28,7 @@ public class SettingsDetailActivity extends BaseActivity {
     private String category = "general";
     private String ioType = "";
     private String pendingExport = "";
+    private java.util.List<WrongBookExporter.Row> pendingWrongRows = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +53,7 @@ public class SettingsDetailActivity extends BaseActivity {
         final EditText percent = findViewById(R.id.edtIdlePercent);
         final EditText maxSteps = findViewById(R.id.edtIdleMaxSteps);
         final TextView summary = findViewById(R.id.txtIdleSummary);
+        final android.view.ViewGroup fieldsBox = findViewById(R.id.idleFieldsBox);
 
         sw.setChecked(Prefs.idleEnabled(this));
         delay.setText(String.valueOf(Prefs.idleDelayMs(this) / 1000));
@@ -61,9 +63,11 @@ public class SettingsDetailActivity extends BaseActivity {
 
         android.widget.CompoundButton.OnCheckedChangeListener swListener = (b, checked) -> {
             Prefs.setIdleEnabled(this, checked);
+            applyIdleFieldsEnabled(checked);
             refreshIdleSummary(summary);
         };
         sw.setOnCheckedChangeListener(swListener);
+        applyIdleFieldsEnabled(sw.isChecked());
 
         android.text.TextWatcher watcher = new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {
@@ -85,6 +89,18 @@ public class SettingsDetailActivity extends BaseActivity {
         percent.addTextChangedListener(watcher);
         maxSteps.addTextChangedListener(watcher);
         refreshIdleSummary(summary);
+    }
+
+    /** 关闭超时加权时把下方参数框整体灰化并禁止编辑，打开时恢复。 */
+    private void applyIdleFieldsEnabled(boolean enabled) {
+        android.view.ViewGroup box = findViewById(R.id.idleFieldsBox);
+        if (box == null) return;
+        for (int i = 0; i < box.getChildCount(); i++) {
+            android.view.View child = box.getChildAt(i);
+            child.setEnabled(enabled);
+            // 用 alpha 表达灰化：深浅主题下都能保持文字可读，不写死颜色。
+            child.setAlpha(enabled ? 1f : 0.38f);
+        }
     }
 
     private void commitIdleValue(EditText field, boolean seconds) {
@@ -266,6 +282,27 @@ public class SettingsDetailActivity extends BaseActivity {
             rateLabel.setText(rateText(percent));
         }));
 
+        // 音调：seek 0~150 映射 pitch 0.5~2.0（每格 +0.01）
+        SeekBar pitch = findViewById(R.id.seekTtsPitch);
+        TextView pitchLabel = findViewById(R.id.txtTtsPitchValue);
+        pitch.setMax(150);
+        pitch.setProgress(Math.round((Prefs.ttsPitch(this) - 0.5f) * 100));
+        pitchLabel.setText(pitchText(Prefs.ttsPitch(this)));
+        pitch.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
+                if (!fromUser) return;
+                float v = 0.5f + p / 100f;
+                Prefs.setTtsPitch(SettingsDetailActivity.this, v);
+                pitchLabel.setText(pitchText(v));
+            }
+            public void onStartTrackingTouch(SeekBar s) { }
+            public void onStopTrackingTouch(SeekBar s) { rebuildSpeechForPitch(); }
+        });
+        findViewById(R.id.btnVoiceAdult).setOnClickListener(v -> setPitchPreset(1.0f, pitch, pitchLabel));
+        findViewById(R.id.btnVoiceTeen).setOnClickListener(v -> setPitchPreset(1.15f, pitch, pitchLabel));
+        findViewById(R.id.btnVoiceGirl).setOnClickListener(v -> setPitchPreset(1.3f, pitch, pitchLabel));
+        findViewById(R.id.btnVoiceLoli).setOnClickListener(v -> setPitchPreset(1.5f, pitch, pitchLabel));
+
         SeekBar delay = findViewById(R.id.seekSpeakDelay);
         TextView delayLabel = findViewById(R.id.txtSpeakDelayValue);
         int delayMs = Prefs.speakDelay(this);
@@ -292,6 +329,7 @@ public class SettingsDetailActivity extends BaseActivity {
         });
 
         findViewById(R.id.btnTtsEngine).setOnClickListener(v -> pickEngine());
+        findViewById(R.id.btnPickVoice).setOnClickListener(v -> pickVoice());
         findViewById(R.id.btnTestSpeak).setOnClickListener(v -> testSpeak());
 
         if (speech == null) speech = new Speech(this, reason -> { });
@@ -335,6 +373,56 @@ public class SettingsDetailActivity extends BaseActivity {
                 })
                 .setNegativeButton("取消", null)
                 .show();
+    }
+
+    /** 选择系统 TTS 音色。内置离线神经语音为单一音色，无法切换；此入口只对系统语音生效。 */
+    private void pickVoice() {
+        if (Prefs.useOfflineTts(this) && OfflineSpeech.modelReady(this)) {
+            Toast.makeText(this, "内置离线语音为单一音色，无法切换；请先关闭「使用内置离线神经语音」再选系统音色",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (speech == null) speech = new Speech(this, reason -> { });
+        final List<android.speech.tts.Voice> voices = speech.englishVoices();
+        if (voices.isEmpty()) {
+            Toast.makeText(this, "当前引擎未提供可选音色，请稍后再试或更换发音引擎", Toast.LENGTH_LONG).show();
+            return;
+        }
+        CharSequence[] labels = new CharSequence[voices.size() + 1];
+        labels[0] = "自动（推荐）";
+        for (int i = 0; i < voices.size(); i++) labels[i + 1] = Speech.describe(voices.get(i));
+        new AlertDialog.Builder(this)
+                .setTitle("选择音色（系统语音，共 " + voices.size() + " 种）")
+                .setItems(labels, (d, which) -> {
+                    Prefs.setTtsVoice(this, which == 0 ? "" : voices.get(which - 1).getName());
+                    recreateSpeech();
+                    Toast.makeText(this, which == 0 ? "已恢复自动选择音色" : "音色已切换", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private String pitchText(float v) {
+        String tag = v < 0.9f ? "低沉" : (v < 1.08f ? "真人原声" : (v < 1.22f ? "少年" : (v < 1.42f ? "少女" : "萝莉")));
+        return String.format(java.util.Locale.getDefault(), "音调 %.2f× · %s", v, tag);
+    }
+
+    private void setPitchPreset(float v, SeekBar seek, TextView label) {
+        Prefs.setTtsPitch(this, v);
+        seek.setProgress(Math.round((v - 0.5f) * 100));
+        label.setText(pitchText(v));
+        rebuildSpeechForPitch();
+        Toast.makeText(this, "已切换：" + pitchText(v), Toast.LENGTH_SHORT).show();
+    }
+
+    /** 系统 TTS 的音调在初始化时生效，改音调后重建语音使其立即应用。 */
+    private void rebuildSpeechForPitch() {
+        if (speech == null) return;
+        speech.shutdown();
+        speech = new Speech(this, reason -> {
+            if (!isFinishing()) showSpeechProblem(reason);
+        });
+        refreshTtsLabels();
     }
 
     private String rateText(int percent) {
@@ -400,6 +488,7 @@ public class SettingsDetailActivity extends BaseActivity {
             try { startActivityForResult(intent, REQ_IO); }
             catch (Exception e) { Toast.makeText(this, "无法打开文件选择器：" + e.getMessage(), Toast.LENGTH_LONG).show(); }
         });
+        findViewById(R.id.btnExportWrongBook).setOnClickListener(v -> exportWrongBook());
         findViewById(R.id.btnExportWeights).setOnClickListener(v ->
                 exportJson(db.exportWeights().toString(), "单词权重"));
         findViewById(R.id.btnExportModified).setOnClickListener(v -> {
@@ -484,6 +573,27 @@ public class SettingsDetailActivity extends BaseActivity {
         catch (Exception e) { Toast.makeText(this, "无法打开文件选择器：" + e.getMessage(), Toast.LENGTH_LONG).show(); }
     }
 
+    private void exportWrongBook() {
+        pendingWrongRows = WrongBookExporter.buildRows(db, Db.BASE_WEIGHT);
+        if (pendingWrongRows.isEmpty()) {
+            Toast.makeText(this, "当前没有权重高于 0.5 的单词", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.setType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        String name = "速记单词_错题本_"
+                + new java.text.SimpleDateFormat("yyyyMMdd_HHmm", java.util.Locale.getDefault())
+                .format(new java.util.Date()) + ".xlsx";
+        intent.putExtra(Intent.EXTRA_TITLE, name);
+        ioType = "exportWrong";
+        try { startActivityForResult(intent, REQ_IO); }
+        catch (Exception e) {
+            pendingWrongRows = null;
+            Toast.makeText(this, "无法打开文件选择器：" + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void pickImage(int request) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.setType("image/*");
@@ -514,6 +624,14 @@ public class SettingsDetailActivity extends BaseActivity {
                 out.flush(); out.close();
                 Toast.makeText(this, "导出成功", Toast.LENGTH_SHORT).show();
                 pendingExport = "";
+            } else if (requestCode == REQ_IO && "exportWrong".equals(ioType)) {
+                OutputStream out = getContentResolver().openOutputStream(uri);
+                if (out == null) throw new Exception("无法写入文件");
+                int n = pendingWrongRows == null ? 0 : pendingWrongRows.size();
+                WrongBookExporter.write(out, pendingWrongRows);
+                out.flush(); out.close();
+                pendingWrongRows = null;
+                Toast.makeText(this, "错题本已导出：" + n + " 个单词", Toast.LENGTH_SHORT).show();
             } else if (requestCode == REQ_IO) {
                 // 先读成字节：zip 是二进制，json 是文本。
                 ByteArrayOutputStream bos = new ByteArrayOutputStream();

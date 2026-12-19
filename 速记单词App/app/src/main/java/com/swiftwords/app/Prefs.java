@@ -214,6 +214,20 @@ public class Prefs {
         sp(c).edit().putString("ttsVoice", v == null ? "" : v).apply();
     }
 
+    /** 音调倍率：1.0 为原声（真人），<1 偏低沉，>1 偏少年/少女/萝莉。范围 0.5～2.0。 */
+    public static float ttsPitch(Context c) {
+        float v = sp(c).getFloat("ttsPitch", 1.0f);
+        if (v < 0.5f) v = 0.5f;
+        if (v > 2.0f) v = 2.0f;
+        return v;
+    }
+
+    public static void setTtsPitch(Context c, float v) {
+        if (v < 0.5f) v = 0.5f;
+        if (v > 2.0f) v = 2.0f;
+        sp(c).edit().putFloat("ttsPitch", v).apply();
+    }
+
     /** 质量优先：允许使用需要联网的高质量语音；关闭则只用离线语音。 */
     public static boolean ttsQualityFirst(Context c) {
         return sp(c).getBoolean("ttsQualityFirst", true);

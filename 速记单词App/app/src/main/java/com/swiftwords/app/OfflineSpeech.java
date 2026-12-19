@@ -50,6 +50,7 @@ public class OfflineSpeech {
     private String pendingText;
     private float pendingSpeed = 1f;
     private float pendingSilence = 0.2f;
+    private float pendingPitch = 1f;
     private AudioTrack track;
 
     public OfflineSpeech(Context context, Callback callback) {
@@ -127,8 +128,9 @@ public class OfflineSpeech {
                     String text = pendingText;
                     float speed = pendingSpeed;
                     float silence = pendingSilence;
+                    float pitch = pendingPitch;
                     pendingText = null;
-                    if (text != null) speak(text, speed, silence);
+                    if (text != null) speak(text, speed, silence, pitch);
                 }
             });
         } catch (final Throwable e) {
@@ -231,16 +233,22 @@ public class OfflineSpeech {
 
     /** speed 为倍速，1.0 为正常语速；silence 为词间停顿密度，越小停顿越短。 */
     public synchronized boolean speak(String text, float speed) {
-        return speak(text, speed, 0.2f);
+        return speak(text, speed, 0.2f, 1.0f);
     }
 
     public synchronized boolean speak(String text, float speed, float silence) {
+        return speak(text, speed, silence, 1.0f);
+    }
+
+    /** pitch 为音调倍率：>1 升调（偏少年/少女/萝莉），<1 降调，1.0 原声。 */
+    public synchronized boolean speak(String text, float speed, float silence, float pitch) {
         if (closed || text == null || text.trim().isEmpty()) return false;
         String value = text.trim();
         if (!ready) {
             pendingText = value;
             pendingSpeed = speed;
             pendingSilence = silence;
+            pendingPitch = pitch;
             return false;
         }
         if (tts == null) return false;
@@ -250,7 +258,11 @@ public class OfflineSpeech {
             Object audio = invoke(tts, "generateWithConfig", value, gen);
             float[] samples = (float[]) invoke(audio, "getSamples");
             if (samples == null || samples.length == 0) return false;
-            play(samples, ((Number) invoke(audio, "getSampleRate")).intValue());
+            int sampleRate = ((Number) invoke(audio, "getSampleRate")).intValue();
+            // 变调：重采样缩短/拉长采样序列，播放采样率不变 → 音高改变。
+            // pitch>1 采样点变少、音调升高（少年/少女/萝莉听感）；pitch<1 降低。
+            if (pitch > 1.01f || pitch < 0.99f) samples = pitchShift(samples, pitch);
+            play(samples, sampleRate);
             return true;
         } catch (final Throwable e) {
             reason = "内置语音合成失败：" + e.getMessage();
@@ -349,6 +361,28 @@ public class OfflineSpeech {
                 || primitive == boolean.class && boxed == boolean.class
                 || primitive == double.class && boxed == double.class
                 || primitive == long.class && boxed == long.class;
+    }
+
+    /**
+     * 变调：以 step=pitch 在原采样序列上取样，播放采样率保持不变。
+     * pitch>1 时输出变短、音高升高（更“尖”，偏少年/少女/萝莉）；
+     * pitch<1 时输出变长、音高降低（更低沉）。线性插值避免明显锯齿。
+     */
+    private static float[] pitchShift(float[] src, float pitch) {
+        if (src.length == 0) return src;
+        int outLen = Math.max(1, Math.round(src.length / pitch));
+        float[] out = new float[outLen];
+        for (int i = 0; i < outLen; i++) {
+            float pos = i * pitch;
+            int i0 = (int) pos;
+            if (i0 >= src.length - 1) {
+                out[i] = src[src.length - 1];
+                continue;
+            }
+            float frac = pos - i0;
+            out[i] = src[i0] * (1f - frac) + src[i0 + 1] * frac;
+        }
+        return out;
     }
 
     private void play(float[] samples, int sampleRate) {

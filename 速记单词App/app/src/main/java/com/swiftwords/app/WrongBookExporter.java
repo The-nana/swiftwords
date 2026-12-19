@@ -10,25 +10,34 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/** 生成一个带样式的 .xlsx 错题本，不依赖第三方库。 */
+/** 生成一个带样式的 .xlsx 错题本，不依赖第三方库。含「单词原型抽查表」与「变形抽查」两个工作表。 */
 public final class WrongBookExporter {
 
     public static class Row {
         public final String word;
         public final String correctMeaning;
+        public final String example;
         public final String wrongMeanings;
         public final int correctCount;
         public final int wrongCount;
         public final int skippedCount;
+        public final boolean base;
 
         public Row(String word, String correctMeaning, String wrongMeanings,
                    int correctCount, int wrongCount, int skippedCount) {
+            this(word, correctMeaning, "", wrongMeanings, correctCount, wrongCount, skippedCount, true);
+        }
+
+        public Row(String word, String correctMeaning, String example, String wrongMeanings,
+                   int correctCount, int wrongCount, int skippedCount, boolean base) {
             this.word = word == null ? "" : word;
             this.correctMeaning = correctMeaning == null ? "" : correctMeaning;
+            this.example = example == null ? "" : example;
             this.wrongMeanings = wrongMeanings == null ? "" : wrongMeanings;
             this.correctCount = correctCount;
             this.wrongCount = wrongCount;
             this.skippedCount = skippedCount;
+            this.base = base;
         }
     }
 
@@ -70,14 +79,48 @@ public final class WrongBookExporter {
         values[2] += skipped;
     }
 
+    /** 构建权重高于阈值的单词行，并从历史里统计正确/错误/不会次数。 */
+    public static List<Row> buildRows(Db db, double threshold) {
+        List<Row> rows = new ArrayList<>();
+        if (db == null) return rows;
+        List<Word> words = db.wordsAboveWeight(threshold);
+        if (words.isEmpty()) return rows;
+        List<String> details = new ArrayList<>();
+        for (Db.HistoryRecord h : db.history()) details.add(h.detail);
+        Map<String, int[]> counts = countDetails(details);
+        for (Word w : words) {
+            int[] c = counts.get(w.word);
+            StringBuilder wrong = new StringBuilder();
+            for (String s : w.wrongInputs) {
+                if (s == null || s.trim().isEmpty()) continue;
+                if (wrong.length() > 0) wrong.append('\n');
+                wrong.append(s.trim());
+            }
+            rows.add(new Row(w.word, w.meaningDisplay(), w.example,
+                    wrong.toString(), c == null ? 0 : c[0], c == null ? 0 : c[1],
+                    c == null ? 0 : c[2], w.isBase));
+        }
+        return rows;
+    }
+
+    /** 写出双工作表 xlsx：表一原形抽查、表二变形抽查。 */
     public static void write(OutputStream output, List<Row> rows) throws IOException {
+        List<Row> base = new ArrayList<>();
+        List<Row> variant = new ArrayList<>();
+        if (rows != null) {
+            for (Row r : rows) {
+                if (r == null) continue;
+                if (r.base) base.add(r); else variant.add(r);
+            }
+        }
         ZipOutputStream zip = new ZipOutputStream(output);
         put(zip, "[Content_Types].xml", contentTypes());
         put(zip, "_rels/.rels", rootRels());
         put(zip, "xl/workbook.xml", workbook());
         put(zip, "xl/_rels/workbook.xml.rels", workbookRels());
         put(zip, "xl/styles.xml", styles());
-        put(zip, "xl/worksheets/sheet1.xml", sheet(rows));
+        put(zip, "xl/worksheets/sheet1.xml", sheet("单词原型抽查表", base));
+        put(zip, "xl/worksheets/sheet2.xml", sheet("变形抽查", variant));
         zip.finish();
     }
 
@@ -94,6 +137,7 @@ public final class WrongBookExporter {
                 + "<Default Extension=\"xml\" ContentType=\"application/xml\"/>"
                 + "<Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/>"
                 + "<Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/>"
+                + "<Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/>"
                 + "<Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/>"
                 + "</Types>";
     }
@@ -109,15 +153,18 @@ public final class WrongBookExporter {
         return "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
                 + "<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\""
                 + " xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">"
-                + "<sheets><sheet name=\"错题本\" sheetId=\"1\" r:id=\"rId1\"/></sheets>"
-                + "</workbook>";
+                + "<sheets>"
+                + "<sheet name=\"单词原型抽查表\" sheetId=\"1\" r:id=\"rId1\"/>"
+                + "<sheet name=\"变形抽查\" sheetId=\"2\" r:id=\"rId2\"/>"
+                + "</sheets></workbook>";
     }
 
     private static String workbookRels() {
         return "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
                 + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
                 + "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/>"
-                + "<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>"
+                + "<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/>"
+                + "<Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>"
                 + "</Relationships>";
     }
 
@@ -158,7 +205,7 @@ public final class WrongBookExporter {
                 + "</styleSheet>";
     }
 
-    private static String sheet(List<Row> rows) {
+    private static String sheet(String title, List<Row> rows) {
         List<Row> list = rows == null ? new ArrayList<>() : rows;
         StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
@@ -168,35 +215,40 @@ public final class WrongBookExporter {
                 .append("</sheetView></sheetViews>")
                 .append("<sheetFormatPr defaultRowHeight=\"16\"/>")
                 .append("<cols>")
-                .append("<col min=\"1\" max=\"1\" width=\"15\" customWidth=\"1\"/>")
-                .append("<col min=\"2\" max=\"3\" width=\"34\" customWidth=\"1\"/>")
-                .append("<col min=\"4\" max=\"6\" width=\"9\" customWidth=\"1\"/>")
+                .append("<col min=\"1\" max=\"1\" width=\"18\" customWidth=\"1\"/>")
+                .append("<col min=\"2\" max=\"2\" width=\"34\" customWidth=\"1\"/>")
+                .append("<col min=\"3\" max=\"3\" width=\"42\" customWidth=\"1\"/>")
+                .append("<col min=\"4\" max=\"4\" width=\"30\" customWidth=\"1\"/>")
+                .append("<col min=\"5\" max=\"7\" width=\"10\" customWidth=\"1\"/>")
                 .append("</cols><sheetData>");
 
         sb.append("<row r=\"1\" ht=\"24\" customHeight=\"1\">")
-                .append(cell("A1", 1, "速记单词 · 错题本（仅权重 > 0.5）"))
+                .append(cell("A1", 1, "速记单词 · 错题本 · " + title + "（仅权重 > 0.5）"))
                 .append("</row>");
         sb.append("<row r=\"2\" ht=\"21\" customHeight=\"1\">")
                 .append(cell("A2", 2, "单词"))
-                .append(cell("B2", 2, "正确意义"))
-                .append(cell("C2", 2, "错写意义"))
-                .append(cell("D2", 2, "正确次数"))
-                .append(cell("E2", 2, "错误次数"))
-                .append(cell("F2", 2, "不会次数"))
+                .append(cell("B2", 2, "正确翻译"))
+                .append(cell("C2", 2, "例句"))
+                .append(cell("D2", 2, "错写翻译"))
+                .append(cell("E2", 2, "正确次数"))
+                .append(cell("F2", 2, "错误次数"))
+                .append(cell("G2", 2, "不会次数"))
                 .append("</row>");
 
         int rowNumber = 3;
         for (Row row : list) {
-            int lines = Math.max(1, Math.max(lineCount(row.correctMeaning), lineCount(row.wrongMeanings)));
-            int height = Math.min(120, Math.max(22, 15 * lines + 6));
+            int lines = Math.max(1, Math.max(lineCount(row.correctMeaning),
+                    Math.max(lineCount(row.example), lineCount(row.wrongMeanings))));
+            int height = Math.min(150, Math.max(22, 15 * lines + 6));
             sb.append("<row r=\"").append(rowNumber).append("\" ht=\"").append(height)
                     .append("\" customHeight=\"1\">")
                     .append(cell("A" + rowNumber, 5, row.word))
                     .append(cell("B" + rowNumber, 3, row.correctMeaning))
-                    .append(cell("C" + rowNumber, 4, row.wrongMeanings))
-                    .append(countCell("D" + rowNumber, row.correctCount))
-                    .append(countCell("E" + rowNumber, row.wrongCount))
-                    .append(countCell("F" + rowNumber, row.skippedCount))
+                    .append(cell("C" + rowNumber, 5, row.example))
+                    .append(cell("D" + rowNumber, 4, row.wrongMeanings))
+                    .append(countCell("E" + rowNumber, row.correctCount))
+                    .append(countCell("F" + rowNumber, row.wrongCount))
+                    .append(countCell("G" + rowNumber, row.skippedCount))
                     .append("</row>");
             rowNumber++;
         }
@@ -204,13 +256,13 @@ public final class WrongBookExporter {
         int noteRow = rowNumber + 1;
         sb.append("<row r=\"").append(noteRow).append("\" ht=\"26\" customHeight=\"1\">")
                 .append(cell("A" + noteRow, 7,
-                        "说明：错误次数不含“我不会”；“不会次数”单独统计；错写意义为空表示当时选择了“我不会”。"))
+                        "说明：错误次数不含“我不会”；“不会次数”单独统计；错写翻译为空表示当时选择了“我不会”。"))
                 .append("</row>");
 
         sb.append("</sheetData>")
                 .append("<mergeCells count=\"2\">")
-                .append("<mergeCell ref=\"A1:F1\"/>")
-                .append("<mergeCell ref=\"A").append(noteRow).append(":F").append(noteRow).append("\"/>")
+                .append("<mergeCell ref=\"A1:G1\"/>")
+                .append("<mergeCell ref=\"A").append(noteRow).append(":G").append(noteRow).append("\"/>")
                 .append("</mergeCells>")
                 .append("</worksheet>");
         return sb.toString();
@@ -231,7 +283,7 @@ public final class WrongBookExporter {
         for (int i = 0; i < text.length(); i++) {
             if (text.charAt(i) == '\n') lines++;
         }
-        return lines + Math.max(0, text.length() / 32);
+        return lines + Math.max(0, text.length() / 40);
     }
 
     private static String escape(String s) {
@@ -242,4 +294,3 @@ public final class WrongBookExporter {
         return v.replace("\n", "&#10;");
     }
 }
-

@@ -161,7 +161,7 @@ public class Speech {
         try {
             applyVoice();
             if (unavailable) return; // 没有任何英语语音时不要伪装成就绪
-            tts.setPitch(1.0f);
+            tts.setPitch(Prefs.ttsPitch(context));
             tts.setAudioAttributes(new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -341,7 +341,7 @@ public class Speech {
         String value = text.trim();
         // 内置离线神经语音优先：音质稳定，不依赖手机上的系统语音包。
         if (offline != null && !offlineFailed) {
-            if (offlineReady) return offline.speak(value, rate(), Prefs.silenceScale(context));
+            if (offlineReady) return offline.speak(value, rate(), Prefs.silenceScale(context), Prefs.ttsPitch(context));
             pendingText = value;
             return false;
         }
@@ -407,7 +407,7 @@ public class Speech {
 
     /** 实验室：按自定义停顿密度朗读任意文本。 */
     public boolean speakWithSilence(String text, float silence) {
-        if (usingOffline() && offline != null) return offline.speak(text, rate(), silence);
+        if (usingOffline() && offline != null) return offline.speak(text, rate(), silence, Prefs.ttsPitch(context));
         return speak(text);
     }
 

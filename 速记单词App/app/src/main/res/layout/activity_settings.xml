@@ -110,6 +110,12 @@
                 android:textColor="?attr/textColorCustom"
                 android:textSize="14sp" />
 
+            <LinearLayout
+                android:id="@+id/idleFieldsBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -189,6 +195,7 @@
                 android:layout_marginTop="8dp"
                 android:textColor="?attr/textSubColor"
                 android:textSize="12sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- 主题与背景 -->
@@ -393,6 +400,17 @@
                 android:textAllCaps="false"
                 android:textColor="?attr/textColorCustom" />
 
+            <Button
+                android:id="@+id/btnPickVoice"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="选择音色（系统语音）"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom" />
+
             <TextView
                 android:id="@+id/txtTtsCurrent"
                 android:layout_width="match_parent"
@@ -415,6 +433,96 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:max="150" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="音色（音调）"
+                android:textColor="?attr/textSubColor"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnVoiceAdult"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/chip_bg"
+                    android:stateListAnimator="@null"
+                    android:text="真人"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/textColorCustom"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnVoiceTeen"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/chip_bg"
+                    android:stateListAnimator="@null"
+                    android:text="少年"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/textColorCustom"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnVoiceGirl"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/chip_bg"
+                    android:stateListAnimator="@null"
+                    android:text="少女"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/textColorCustom"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnVoiceLoli"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/chip_bg"
+                    android:stateListAnimator="@null"
+                    android:text="萝莉"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/textColorCustom"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtTtsPitchValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="音调 1.00×" />
+
+            <SeekBar
+                android:id="@+id/seekTtsPitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="150" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:text="音色通过音调实现：真人=原声，少年/少女/萝莉逐级升调；内置离线语音与系统语音均生效。"
+                android:textColor="?attr/textSubColor"
+                android:textSize="11sp" />
 
             <TextView
                 android:id="@+id/txtSpeakDelayValue"
@@ -549,6 +657,28 @@
                 android:textColor="?attr/textColorCustom" />
 
             <Button
+                android:id="@+id/btnExportWrongBook"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/success_btn"
+                android:drawableLeft="@drawable/ic_export"
+                android:drawablePadding="10dp"
+                android:stateListAnimator="@null"
+                android:text="导出错题本（Excel）"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="导出权重高于 0.5 的单词，含原形 / 变形两个工作表，带例句与错写、次数统计。"
+                android:textColor="?attr/textSubColor"
+                android:textSize="12sp" />
+
+            <Button
                 android:id="@+id/btnExportAll"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -604,7 +734,7 @@
                     android:id="@+id/txtAboutVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="v2.4.0"
+                    android:text="v2.4.1"
                     android:textColor="?attr/textSubColor"
                     android:textSize="13sp" />
             </LinearLayout>
