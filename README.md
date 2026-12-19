@@ -36,7 +36,11 @@ python 速记单词App\build_apk.py
 - `速记单词_v2.3.0.apk`
 - `速记单词_语音模型包.zip`
 
-两者均可从本项目 GitHub Releases 下载。
+三者均可从本项目 GitHub Releases 下载：
+
+- `SwiftWords_v2.3.0.apk` — 安卓安装包
+- `SwiftWords_voice_model.zip` — 可选离线神经语音模型包
+- `SwiftWords_web_v2.3.0.zip` — 网页版，解压后双击 `index.html` 即可离线使用（需保留 `data/words.json` 同目录）
 
 签名密钥固定在 `D:\APP\AI APP\buildwork\swiftwords_signing.keystore`，请勿删除，否则无法覆盖安装旧版本。
 
