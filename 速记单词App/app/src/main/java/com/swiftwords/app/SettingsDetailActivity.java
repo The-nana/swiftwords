@@ -145,6 +145,10 @@ public class SettingsDetailActivity extends BaseActivity {
     }
 
     private void setupFonts() {
+        Switch autoKeyboard = findViewById(R.id.switchAutoKeyboard);
+        autoKeyboard.setChecked(Prefs.autoKeyboard(this));
+        autoKeyboard.setOnCheckedChangeListener((b, checked) -> Prefs.setAutoKeyboard(this, checked));
+
         SeekBar font = findViewById(R.id.seekFont);
         SeekBar questionFont = findViewById(R.id.seekQuestionFont);
         TextView fontLabel = findViewById(R.id.txtFontValue);

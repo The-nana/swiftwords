@@ -916,6 +916,8 @@ public class Db extends SQLiteOpenHelper {
             settings.put("histMainMeaning", Prefs.histMainMeaning(appContext));
             settings.put("histMainExample", Prefs.histMainExample(appContext));
             settings.put("histMainWrong", Prefs.histMainWrong(appContext));
+            settings.put("autoKeyboard", Prefs.autoKeyboard(appContext));
+            settings.put("histMainDetail", Prefs.histMainDetail(appContext));
             settings.put("autoUpdate", Prefs.autoUpdate(appContext));
             root.put("settings", settings);
             JSONObject images = new JSONObject();
@@ -1001,6 +1003,8 @@ public class Db extends SQLiteOpenHelper {
                 Prefs.setHistMainMeaning(context, st.optBoolean("histMainMeaning", true));
                 Prefs.setHistMainExample(context, st.optBoolean("histMainExample", false));
                 Prefs.setHistMainWrong(context, st.optBoolean("histMainWrong", false));
+                Prefs.setAutoKeyboard(context, st.optBoolean("autoKeyboard", true));
+                Prefs.setHistMainDetail(context, st.optBoolean("histMainDetail", true));
                 Prefs.setAutoUpdate(context, st.optBoolean("autoUpdate", true));
             }
             JSONObject imgs = root.optJSONObject("backgroundImages");

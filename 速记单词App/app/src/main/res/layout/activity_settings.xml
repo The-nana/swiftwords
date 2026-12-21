@@ -93,6 +93,15 @@
                 android:textAllCaps="false"
                 android:textColor="?attr/textColorCustom" />
 
+            <Switch
+                android:id="@+id/switchAutoKeyboard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="出现输入框后自动弹出输入法"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="14sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -785,6 +794,15 @@
                 android:text="内置 8637 条高中必背词及变形词，支持原形辨析、变形辨析、中译英、权重抽题、艾宾浩斯复习、词库编辑与导入导出。数据默认保存在本机，离线即可使用。"
                 android:textColor="?attr/textSubColor"
                 android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="3dp"
+                android:text="本软件使用 AI 软件进行编辑，使用如下：Deepseek Harness（DeepSeek-V4.1-Flash-1017 和 DeepSeek-V4.1-Flash-1214）；WorkBuddy（Hy4 flash 和 Hy4）。"
+                android:textColor="?attr/textSubColor"
+                android:textSize="12sp" />
 
             <Button
                 android:id="@+id/btnOpenManual"

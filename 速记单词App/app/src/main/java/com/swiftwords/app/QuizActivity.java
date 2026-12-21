@@ -322,6 +322,11 @@ public class QuizActivity extends BaseActivity {
 
     private void focusAnswer() {
         edtAnswer.post(() -> {
+            if (!Prefs.autoKeyboard(this)) {
+                edtAnswer.clearFocus();
+                hideKeyboard();
+                return;
+            }
             edtAnswer.requestFocus();
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
             if (imm != null) imm.showSoftInput(edtAnswer, InputMethodManager.SHOW_IMPLICIT);

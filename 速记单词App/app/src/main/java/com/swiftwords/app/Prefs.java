@@ -180,6 +180,15 @@ public class Prefs {
     }
 
     // 语音朗读
+    /** 进入新题时自动弹出输入法，默认开启。 */
+    public static boolean autoKeyboard(Context c) {
+        return sp(c).getBoolean("autoKeyboard", true);
+    }
+
+    public static void setAutoKeyboard(Context c, boolean v) {
+        sp(c).edit().putBoolean("autoKeyboard", v).apply();
+    }
+
     public static boolean autoSpeak(Context c) {
         return sp(c).getBoolean("autoSpeak", false);
     }
