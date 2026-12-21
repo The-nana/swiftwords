@@ -1,1 +1,65 @@
-IyDpgJ/orrDljZXor40gLyBTd2lmdFdvcmRzDQoNCuS4gOasvuemu+e6v+S8mOWFiOeahOiLseivreWNleivjeiusOW/huW3peWFt+OAguivjeW6k+adpeiHquOAijIwMjcg6auY5Lit6Iux6K+t5b+F6IOMIDQwMDAg6K+N44CL77yM6Ieq5Yqo55Sf5oiQ5Y+Y5b2i6K+N77yM5YWxIDg2Mzcg5p2h77yI5Y6f5b2iIDM3MjEg5p2h77yJ44CCDQoNCuW9k+WJjeeJiOacrO+8mioqdjIuNC4y77yIdmVyc2lvbkNvZGUgMTjvvIkqKiDCtyDkvZzogIXvvJpUaGVfTmFuYQ0KDQojIyDlip/og70NCg0KLSDljp/lvaLovqjmnpDjgIHlj5jlvaLovqjmnpDjgIHkuK3or5Hoi7HkuInnp43nu4PkuaDmqKHlvI/vvIzmlK/mjIHmjInml7bplb/miJbpopjph4/mtYvor5UNCi0g5p2D6YeN5oq96aKY44CB5Ya35Y2044CB6Im+5a6+5rWp5pav5Y6G5Y+y5aSN5Lmg44CB6YeN5rWLDQotIOWPr+iHquWumuS5ieeahOWBnOeVmei2heaXtuWKoOadg++8mui2hei/hyBOIOenkuWQjuavj+malCBNIOenkuWinuWKoOWJqeS9meadg+mHjeeahCBYJe+8jOacgOWkmiBLIOasoe+8iOm7mOiupCAxMHMgLyAzcyAvIDUlIC8gNiDmrKHvvIzlj6/lhbPpl63vvIkNCi0g6K+N5bqT5rWP6KeI44CB5pCc57Si44CB57yW6L6R44CB5paw5aKe44CB6ZqQ6JeP5LiO5b275bqV5Yig6ZmkDQotIOmakOiXj+ivjeeuoeeQhu+8muWIoOmZpOeahOivjeWFiOi/m+WFpemakOiXj+WMuu+8jOWPr+aBouWkjeaIluW9u+W6leWIoOmZpA0KLSDmmL7npLrpobnliIbljoblj7LliJfooajpobXkuI7or43mnaHljaHniYfkuKTlpITvvIzlkIToh6rni6znq4vorrDlv4bjgIHkupLkuI3pgJrnlKgNCi0g6ZSZ6aKY5pys5a+85Ye677ya5p2D6YeN6auY5LqOIDAuNSDnmoTljZXor43lr7zlh7rkuLogRXhjZWzvvIzlkKvjgIzljZXor43ljp/lnovmir3mn6XooajjgI3kuI7jgIzlj5jlvaLmir3mn6XjgI3kuKTkuKrlt6XkvZzooajvvIzmr4/ooajlkKvljZXor40gLyDmraPnoa7nv7vor5EgLyDkvovlj6UgLyDplJnlhpnnv7vor5EgLyDmraPnoa7mrKHmlbAgLyDplJnor6/mrKHmlbAgLyDkuI3kvJrmrKHmlbANCi0g5Y+v6YCJ5YaF572u56a757q/56We57uP6K+t6Z+z77yb5pyq5a+85YWl5qih5Z6L5YyF5pe26Ieq5Yqo5L2/55So57O757ufIFRUUw0KLSDpn7PoibLosIPoioLvvJrnnJ/kurogLyDlsJHlubQgLyDlsJHlpbMgLyDokJ3ojonpooTorr7kuI7pn7PosIPmu5HliqjmnaHvvIzlhoXnva7or63pn7PkuI7ns7vnu5/or63pn7PlnYfnlJ/mlYgNCi0g6K6+572u5Lit5Y+v6Ieq5YqoL+aJi+WKqOajgOafpSBHaXRIdWIgUmVsZWFzZXMg5pu05paw77yM5LiL6L296L+b5bqm5pi+56S65Zyo54q25oCB5qCPDQotIEhUTUwg572R6aG154mI5Yqf6IO95a+56b2Q5a6J5Y2T56uv77ya5rWL6K+V6YWN572u44CB6K+N5bqTL+S+i+WPpeOAgeWOhuWPsuS4juaYvuekuumhueOAgemakOiXj+ivjeOAgemUmemimOacrCBFeGNlbOOAgeivremAn+S4jumfs+iJsuOAgei2heaXtuWKoOadg+iHquWumuS5ieOAgeWvvOWFpeWvvOWHuuOAgeabtOaWsOajgOafpe+8jOaVsOaNruS/neWtmOWcqOa1j+iniOWZqOacrOWcsA0KDQojIyDnm67lvZXnu5PmnoQNCg0K5pys5LuT5bqT5Y+q5YyF5ZCr6L2v5Lu25pys5L2T5rqQ56CB77yaDQoNCi0gYOmAn+iusOWNleivjUFwcC9g77ya5a6J5Y2T5Y6f55SfIEphdmEg5rqQ56CB5LiO5p6E5bu66ISa5pysDQotIGDpgJ/orrDljZXor41IVE1ML2DvvJrlj6/nprvnur/miZPlvIDnmoTnvZHpobXniYjvvIhIVE1MICsg6K+N5bqTIEpTT07vvIkNCi0gYFJFQURNRS5tZGDjgIFgIC5naXRpZ25vcmVg77ya5LuT5bqT6K+05piO5LiO5b+955Wl6KeE5YiZDQoNCuaJk+WMheS6p+eJqeOAgeS6pOaOpeiusOW9leOAgeW3peS9nOaXpeW/l+OAgeivjeW6k+WOn+Wni+aWh+aho+S7heS/neWtmOWcqOacrOWcsOW3peS9nOWMuu+8jOS4jee6s+WFpeacrOS7k+W6k+OAgkFQSyDkuI7or63pn7PmqKHlnovljIXpgJrov4cgR2l0SHViIFJlbGVhc2VzIOWPkeW4g+OAgg0KDQojIyDmnoTlu7oNCg0K6aG555uu5pyq5L2/55SoIEdyYWRsZe+8jOiAjOaYr+eUqCBQeXRob24g6ISa5pys55u05o6l6LCD55SoIEFuZHJvaWQgU0RLIOW3peWFt+mTvue8luivkeOAgumcgOacrOacuumihOWFiOmFjee9riBKREvjgIFBbmRyb2lkIFNES++8iGJ1aWxkLXRvb2xz77yJ5LiO562+5ZCN5a+G6ZKl44CC6L+Q6KGM77yaDQoNCmBgYGJhdA0KcHl0aG9uIOmAn+iusOWNleivjUFwcFxidWlsZF9hcGsucHkNCmBgYA0KDQrohJrmnKzkvJrlnKjmnKzlnLAgYOaJk+WMhei+k+WHui9gIOebruW9leeUn+aIkCBBUEsg5LiO6K+t6Z+z5qih5Z6L5YyF44CC6ISa5pys5Lit55qE5bel5YW36Lev5b6E6ZyA5oyJ5pys5py6546v5aKD6YWN572u77yb562+5ZCN5a+G6ZKl6ZyA5LiO5Y6G5Y+y54mI5pys5LiA6Ie05omN6IO96KaG55uW5a6J6KOF44CCDQoNCue9kemhteeJiOebtOaOpeeUqOa1j+iniOWZqOaJk+W8gCBg6YCf6K6w5Y2V6K+NSFRNTC9pbmRleC5odG1sYCDljbPlj6/vvIzor43lupPlt7LlhoXogZTvvIzml6DpnIDogZTnvZHmiJbmnKzlnLDmnI3liqHlmajjgIINCg0KIyMg5a6J6KOFDQoNCjEuIOWuieijhSBg6YCf6K6w5Y2V6K+NX3YyLjQuMi5hcGtg44CCDQoyLiB2MS4y772edjIuNC4xIOWPr+ebtOaOpeimhuebluWuieijhe+8jOadg+mHjeS4juWOhuWPsuS/neeVme+8m3YxLjAvdjEuMSDpnIDlhYjlr7zlh7rlhajpg6jmlbDmja7vvIzljbjovb3lkI7lronoo4Xlho3lr7zlhaXjgIINCjMuIOWmgumcgOemu+e6v+elnue7j+ivremfs++8jOWcqOOAjOiuvue9riDihpIg5a+85YWl5a+85Ye6IOKGkiDlr7zlhaXjgI3pgInmi6kgYOmAn+iusOWNleivjV/or63pn7PmqKHlnovljIUuemlwYOOAgg0KNC4g5LiN5a+85YWl5qih5Z6L5YyF5Lmf6IO95L2/55So57O757ufIFRUUyDlj5Hpn7PjgIINCg0KIyMg5LiL6L29DQoNCuS7juacrOmhueebriBHaXRIdWIgUmVsZWFzZXMg5LiL6L2977yaDQoNCi0gYFN3aWZ0V29yZHNfdjIuNC4yLmFwa2Ag4oCUIOWuieWNk+WuieijheWMhQ0KLSBgU3dpZnRXb3Jkc192b2ljZV9tb2RlbC56aXBgIOKAlCDlj6/pgInnprvnur/npZ7nu4/or63pn7PmqKHlnovljIUNCi0gYFN3aWZ0V29yZHNfd2ViX3YyLjQuMi56aXBgIOKAlCDnvZHpobXniYjvvIzop6PljovlkI7lj4zlh7sgYGluZGV4Lmh0bWxgIOWNs+WPr+emu+e6v+S9v+eUqA0KDQojIyDlvIDmupDpobnnm67kuI7orrjlj68NCg0KLSBbc2hlcnBhLW9ubnhdKGh0dHBzOi8vZ2l0aHViLmNvbS9rMi1mc2Evc2hlcnBhLW9ubngpIOKAlCBBcGFjaGUtMi4wDQotIFtlU3BlYWsgTkddKGh0dHBzOi8vZ2l0aHViLmNvbS9lc3BlYWstbmcvZXNwZWFrLW5nKSDigJQgR1BMLTMuMC1vci1sYXRlcg0KLSBbUGlwZXIgdm9pY2VzXShodHRwczovL2dpdGh1Yi5jb20vcmhhc3NweS9waXBlci12b2ljZXMpIOKAlCDlkITor63pn7PmqKHlnovorrjlj6/kuI3lkIzvvIzor7fku6XmqKHlnovljaHkuLrlh4YNCi0gW09OTlggUnVudGltZV0oaHR0cHM6Ly9naXRodWIuY29tL21pY3Jvc29mdC9vbm54cnVudGltZSkg4oCUIE1JVA0KDQrmnKzpobnnm67mupDnoIHku5PlupPvvJo8aHR0cHM6Ly9naXRodWIuY29tL1RoZS1uYW5hL3N3aWZ0d29yZHM+DQo=
+# 速记单词 / SwiftWords
+
+一款离线优先的英语单词记忆工具。词库来自《2027 高中英语必背 4000 词》，自动生成变形词，共 8637 条（原形 3721 条）。
+
+当前版本：**v2.4.2（versionCode 18）** · 作者：The_Nana
+
+## 功能
+
+- 原形辨析、变形辨析、中译英三种练习模式，支持按时长或题量测试
+- 权重抽题、冷却、艾宾浩斯历史复习、重测
+- 可自定义的停留超时加权：超过 N 秒后每隔 M 秒增加剩余权重的 X%，最多 K 次（默认 10s / 3s / 5% / 6 次，可关闭）
+- 词库浏览、搜索、编辑、新增、隐藏与彻底删除
+- 隐藏词管理：删除的词先进入隐藏区，可恢复或彻底删除
+- 显示项分历史列表页与词条卡片两处，各自独立记忆、互不通用
+- 错题本导出：权重高于 0.5 的单词导出为 Excel，含「单词原型抽查表」与「变形抽查」两个工作表，每表含单词 / 正确翻译 / 例句 / 错写翻译 / 正确次数 / 错误次数 / 不会次数
+- 可选内置离线神经语音；未导入模型包时自动使用系统 TTS
+- 音色调节：真人 / 少年 / 少女 / 萝莉预设与音调滑动条，内置语音与系统语音均生效
+- 设置中可自动/手动检查 GitHub Releases 更新，下载进度显示在状态栏
+- HTML 网页版功能对齐安卓端：测试配置、词库/例句、历史与显示项、隐藏词、错题本 Excel、语速与音色、超时加权自定义、导入导出、更新检查，数据保存在浏览器本地
+
+## 目录结构
+
+本仓库只包含软件本体源码：
+
+- `速记单词App/`：安卓原生 Java 源码与构建脚本
+- `速记单词HTML/`：可离线打开的网页版（HTML + 词库 JSON）
+- `README.md`、` .gitignore`：仓库说明与忽略规则
+
+打包产物、交接记录、工作日志、词库原始文档仅保存在本地工作区，不纳入本仓库。APK 与语音模型包通过 GitHub Releases 发布。
+
+## 构建
+
+项目未使用 Gradle，而是用 Python 脚本直接调用 Android SDK 工具链编译。需本机预先配置 JDK、Android SDK（build-tools）与签名密钥。运行：
+
+```bat
+python 速记单词App\build_apk.py
+```
+
+脚本会在本地 `打包输出/` 目录生成 APK 与语音模型包。脚本中的工具路径需按本机环境配置；签名密钥需与历史版本一致才能覆盖安装。
+
+网页版直接用浏览器打开 `速记单词HTML/index.html` 即可，词库已内联，无需联网或本地服务器。
+
+## 安装
+
+1. 安装 `速记单词_v2.4.2.apk`。
+2. v1.2～v2.4.1 可直接覆盖安装，权重与历史保留；v1.0/v1.1 需先导出全部数据，卸载后安装再导入。
+3. 如需离线神经语音，在「设置 → 导入导出 → 导入」选择 `速记单词_语音模型包.zip`。
+4. 不导入模型包也能使用系统 TTS 发音。
+
+## 下载
+
+从本项目 GitHub Releases 下载：
+
+- `SwiftWords_v2.4.2.apk` — 安卓安装包
+- `SwiftWords_voice_model.zip` — 可选离线神经语音模型包
+- `SwiftWords_web_v2.4.2.zip` — 网页版，解压后双击 `index.html` 即可离线使用
+
+## 开源项目与许可
+
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) — Apache-2.0
+- [eSpeak NG](https://github.com/espeak-ng/espeak-ng) — GPL-3.0-or-later
+- [Piper voices](https://github.com/rhasspy/piper-voices) — 各语音模型许可不同，请以模型卡为准
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime) — MIT
+
+本项目源码仓库：<https://github.com/The-nana/swiftwords>

@@ -1,1 +1,238 @@
-77u/IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0NCiIiIkJ1aWxkIHRoZSBBUEsgZGlyZWN0bHkgd2l0aCBBbmRyb2lkIFNESyB0b29scyAobm8gR3JhZGxlL01hdmVuIG5lZWRlZCkuDQoNCmFhcHQyIG9uIFdpbmRvd3MgY2Fubm90IHJlbGlhYmx5IHJlYWQgbm9uLUFTQ0lJIGRpcmVjdG9yaWVzLCBzbyB0aGUgYnVpbGQgaXMNCnBlcmZvcm1lZCBpbiBhbiBBU0NJSS1vbmx5IHdvcmsgZGlyZWN0b3J5IHVuZGVyIEQ6L0FQUC9BSSBBUFAgYW5kIHRoZSBmaW5hbA0KQVBLIGlzIGNvcGllZCBiYWNrIHRvIHRoZSBDaGluZXNlIHByb2plY3QgcGF0aCBhZnRlcndhcmRzLg0KIiIiDQppbXBvcnQgaW8sIG9zLCBnbG9iLCBzaHV0aWwsIHN1YnByb2Nlc3MsIHppcGZpbGUNCg0KUk9PVCA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKQ0KQVBQID0gb3MucGF0aC5qb2luKFJPT1QsICJhcHAiLCAic3JjIiwgIm1haW4iKQ0KVkVSU0lPTiA9ICIyLjQuMiINCldPUksgPSByIkQ6L0FQUC9BSSBBUFAvYnVpbGR3b3JrL3N3aWZ0d29yZHNfdiIgKyBWRVJTSU9OLnJlcGxhY2UoIi4iLCAiIikNCldPUktfQVBQID0gb3MucGF0aC5qb2luKFdPUkssICJhcHAiLCAic3JjIiwgIm1haW4iKQ0KQlVJTEQgPSBvcy5wYXRoLmpvaW4oV09SSywgImJ1aWxkIikNCk9VVF9ESVIgPSByIkQ6L+mhueebri/pgJ/orrDljZXor40v5omT5YyF6L6T5Ye6Ig0KU0RLID0gciJEOi9BUFAvQUkgQVBQL2FuZHJvaWQtc2RrIg0KQlQgPSBvcy5wYXRoLmpvaW4oU0RLLCAiYnVpbGQtdG9vbHMiLCAiMzUuMC4wIikNCkpESyA9IHIiRDovQVBQL0FJIEFQUC9qZGsxNy9qZGstMTcuMC4yMS4xKzIvYmluIg0KQU5EUk9JRF9KQVIgPSBvcy5wYXRoLmpvaW4oU0RLLCAicGxhdGZvcm1zIiwgImFuZHJvaWQtMzUiLCAiYW5kcm9pZC5qYXIiKQ0KQUFQVDIgPSBvcy5wYXRoLmpvaW4oQlQsICJhYXB0Mi5leGUiKQ0KRDggPSBvcy5wYXRoLmpvaW4oQlQsICJkOC5iYXQiKQ0KWklQQUxJR04gPSBvcy5wYXRoLmpvaW4oQlQsICJ6aXBhbGlnbi5leGUiKQ0KQVBLU0lHTkVSID0gb3MucGF0aC5qb2luKEJULCAiYXBrc2lnbmVyLmJhdCIpDQpLRVlUT09MID0gb3MucGF0aC5qb2luKEpESywgImtleXRvb2wuZXhlIikNCiMg5Zu65a6a562+5ZCN5a+G6ZKl77yM57ud5LiN6IO96Lef552A54mI5pys5YyW5p6E5bu655uu5b2V5LiA6LW35Y+Y77yM5ZCm5YiZ5paw54mI5pys5peg5rOV6KaG55uW5a6J6KOF5pen54mI5pys44CCDQojIOivpeaWh+S7tuS4jiB2MS4yIOS9v+eUqOWQjOS4gOaKiuWvhumSpe+8m+WmguS4ouWkse+8jOWQjue7rSBBUEsg5Y+q6IO95Y246L296YeN6KOF77yI5Lya5Lii5pWw5o2u77yJ44CCDQpLRVlTVE9SRSA9IHIiRDovQVBQL0FJIEFQUC9idWlsZHdvcmsvc3dpZnR3b3Jkc19zaWduaW5nLmtleXN0b3JlIg0KIyDlhoXnva7nprvnur/npZ7nu4/or63pn7PvvJrlrpjmlrkgQUFSIOS4juiLseaWhyBpbnQ4IOaooeWei+mDveaUvuWcqOW3peeoi+WGhe+8jOmaj+a6kOeggeS4gOi1t+S6pOS7mOOAgg0KQUFSID0gb3MucGF0aC5qb2luKFJPT1QsICJhcHAiLCAibGlicyIsICJzaGVycGEtb25ueC5hYXIiKQ0KS09UTElOX0pBUiA9IG9zLnBhdGguam9pbihST09ULCAiYXBwIiwgImxpYnMiLCAia290bGluLXN0ZGxpYi5qYXIiKQ0KUlVOVElNRV9KQVJfTkFNRSA9ICJzaGVycGEtY2xhc3Nlcy5qYXIiDQpBQVJfV09SSyA9IG9zLnBhdGguam9pbihCVUlMRCwgImFhciIpDQpBQVJfQ0xBU1NFUyA9IG9zLnBhdGguam9pbihCVUlMRCwgImFhcl9jbGFzc2VzIikNCktPVExJTl9DTEFTU0VTID0gb3MucGF0aC5qb2luKEJVSUxELCAia290bGluX2NsYXNzZXMiKQ0KSk5JX1dPUksgPSBvcy5wYXRoLmpvaW4oQlVJTEQsICJqbmlMaWJzIikNCk9GRkxJTkVfQUJJUyA9ICgiYXJtNjQtdjhhIiwgImFybWVhYmktdjdhIikNCldPUktfQVBLID0gb3MucGF0aC5qb2luKFdPUkssICJzaWduZWQuYXBrIikNCkFQS19PVVQgPSBvcy5wYXRoLmpvaW4oT1VUX0RJUiwgIumAn+iusOWNleivjV92Mi40LjIuYXBrIikNCg0KZW52ID0gb3MuZW52aXJvbi5jb3B5KCkNCmVudlsiSkFWQV9IT01FIl0gPSBvcy5wYXRoLmRpcm5hbWUoSkRLKQ0KZW52WyJQQVRIIl0gPSBKREsgKyBvcy5wYXRoc2VwICsgZW52LmdldCgiUEFUSCIsICIiKQ0KDQoNCmRlZiBydW4oY21kLCBkZXNjKToNCiAgICBwcmludCgiPT0+IiwgZGVzYykNCiAgICBzdWJwcm9jZXNzLnJ1bihjbWQsIGNoZWNrPVRydWUsIGVudj1lbnYsIGN3ZD1XT1JLKQ0KDQoNCmRlZiBjbGVhbigpOg0KICAgICMgUmV1c2UgdGhlIEFTQ0lJIHdvcmsgZGlyZWN0b3J5OyByZW1vdmUgb25seSBzdGFsZSBzaW5nbGUtZmlsZSBidWlsZCBvdXRwdXRzDQogICAgIyBzbyBvbGQgcmVzb3VyY2UgcXVhbGlmaWVycyBuZXZlciBsZWFrIGludG8gYSBuZXcgQVBLLg0KICAgIG9zLm1ha2VkaXJzKFdPUkssIGV4aXN0X29rPVRydWUpDQogICAgb3MubWFrZWRpcnMob3MucGF0aC5qb2luKFdPUktfQVBQLCAiamF2YSIpLCBleGlzdF9vaz1UcnVlKQ0KICAgIHNodXRpbC5jb3B5dHJlZShBUFAsIFdPUktfQVBQLCBkaXJzX2V4aXN0X29rPVRydWUpDQogICAgIyDor63pn7PmqKHlnovkuI7mnKzkvZPmi4bliIbvvJpBUEsg5LiN5YaN5YaF572uIHR0c19tb2RlbO+8jOaUueS4uuWNleeLrOeahCB6aXAg5Lqk5LuY44CCDQogICAgbW9kZWxfaW5fd29yayA9IG9zLnBhdGguam9pbihXT1JLX0FQUCwgImFzc2V0cyIsICJ0dHNfbW9kZWwiKQ0KICAgIGlmIG9zLnBhdGguaXNkaXIobW9kZWxfaW5fd29yayk6DQogICAgICAgIHNodXRpbC5ybXRyZWUobW9kZWxfaW5fd29yaykNCiAgICBvcy5tYWtlZGlycyhvcy5wYXRoLmpvaW4oQlVJTEQsICJnZW4iKSwgZXhpc3Rfb2s9VHJ1ZSkNCiAgICBvcy5tYWtlZGlycyhvcy5wYXRoLmpvaW4oQlVJTEQsICJjbGFzc2VzIiksIGV4aXN0X29rPVRydWUpDQogICAgb3MubWFrZWRpcnMob3MucGF0aC5qb2luKEJVSUxELCAiZGV4IiksIGV4aXN0X29rPVRydWUpDQogICAgb3MubWFrZWRpcnMoT1VUX0RJUiwgZXhpc3Rfb2s9VHJ1ZSkNCiAgICBmb3IgbmFtZSBpbiAoInJlcy56aXAiLCAiYmFzZS5hcGsiLCAiYWxpZ25lZC5hcGsiKToNCiAgICAgICAgcCA9IG9zLnBhdGguam9pbihCVUlMRCwgbmFtZSkNCiAgICAgICAgaWYgb3MucGF0aC5leGlzdHMocCk6DQogICAgICAgICAgICBvcy5yZW1vdmUocCkNCg0KDQpkZWYgcHJlcGFyZV9hYXIoKToNCiAgICAiIiLop6PljIUgc2hlcnBhLW9ubnggQUFS77yb5Y+q5L+d55WZ5omL5py65bi455SoIEFCSe+8jOaOp+WItiBBUEsg5L2T56ev44CCIiIiDQogICAgaWYgbm90IG9zLnBhdGguZXhpc3RzKEFBUik6DQogICAgICAgIHByaW50KCI9PT4g6Lez6L+H5YaF572u6K+t6Z+z77ya5pyq5om+5YiwIiwgQUFSKQ0KICAgICAgICByZXR1cm4NCiAgICBwcmludCgiPT0+IOWHhuWkh+WGhee9ruivremfs+W6kyIpDQogICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoQUFSKSBhcyB6Og0KICAgICAgICB6LmV4dHJhY3RhbGwoQUFSX1dPUkspDQogICAgY2xhc3Nlc19qYXIgPSBvcy5wYXRoLmpvaW4oQUFSX1dPUkssICJjbGFzc2VzLmphciIpDQogICAgaWYgb3MucGF0aC5leGlzdHMoY2xhc3Nlc19qYXIpOg0KICAgICAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShjbGFzc2VzX2phcikgYXMgejoNCiAgICAgICAgICAgIHouZXh0cmFjdGFsbChBQVJfQ0xBU1NFUykNCiAgICBpZiBvcy5wYXRoLmV4aXN0cyhLT1RMSU5fSkFSKToNCiAgICAgICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoS09UTElOX0pBUikgYXMgejoNCiAgICAgICAgICAgIHouZXh0cmFjdGFsbChLT1RMSU5fQ0xBU1NFUykNCiAgICBmb3IgYWJpIGluIE9GRkxJTkVfQUJJUzoNCiAgICAgICAgc3JjX2RpciA9IG9zLnBhdGguam9pbihBQVJfV09SSywgImpuaSIsIGFiaSkNCiAgICAgICAgZHN0X2RpciA9IG9zLnBhdGguam9pbihKTklfV09SSywgYWJpKQ0KICAgICAgICBpZiBub3Qgb3MucGF0aC5pc2RpcihzcmNfZGlyKToNCiAgICAgICAgICAgIGNvbnRpbnVlDQogICAgICAgIG9zLm1ha2VkaXJzKGRzdF9kaXIsIGV4aXN0X29rPVRydWUpDQogICAgICAgIGZvciBzbyBpbiBnbG9iLmdsb2Iob3MucGF0aC5qb2luKHNyY19kaXIsICIqLnNvIikpOg0KICAgICAgICAgICAgc2h1dGlsLmNvcHlmaWxlKHNvLCBvcy5wYXRoLmpvaW4oZHN0X2Rpciwgb3MucGF0aC5iYXNlbmFtZShzbykpKQ0KDQoNCmRlZiBjb21waWxlX3Jlc291cmNlcygpOg0KICAgIHJlc196aXAgPSBvcy5wYXRoLmpvaW4oQlVJTEQsICJyZXMuemlwIikNCiAgICBydW4oW0FBUFQyLCAiY29tcGlsZSIsICItLWRpciIsIG9zLnBhdGguam9pbihXT1JLX0FQUCwgInJlcyIpLCAiLW8iLCByZXNfemlwXSwgIue8luivkei1hOa6kCIpDQogICAgcnVuKFtBQVBUMiwgImxpbmsiLA0KICAgICAgICAgIi1vIiwgb3MucGF0aC5qb2luKEJVSUxELCAiYmFzZS5hcGsiKSwNCiAgICAgICAgICItSSIsIEFORFJPSURfSkFSLA0KICAgICAgICAgIi0tbWFuaWZlc3QiLCBvcy5wYXRoLmpvaW4oV09SS19BUFAsICJBbmRyb2lkTWFuaWZlc3QueG1sIiksDQogICAgICAgICAiLUEiLCBvcy5wYXRoLmpvaW4oV09SS19BUFAsICJhc3NldHMiKSwNCiAgICAgICAgICItUiIsIHJlc196aXAsDQogICAgICAgICAiLS1qYXZhIiwgb3MucGF0aC5qb2luKEJVSUxELCAiZ2VuIiksDQogICAgICAgICAiLS1taW4tc2RrLXZlcnNpb24iLCAiMjEiLA0KICAgICAgICAgIi0tdGFyZ2V0LXNkay12ZXJzaW9uIiwgIjM1IiwNCiAgICAgICAgICItLXZlcnNpb24tY29kZSIsICIxNyIsDQogICAgICAgICAiLS12ZXJzaW9uLW5hbWUiLCAiMi40LjIiLA0KICAgICAgICAgIi0tYXV0by1hZGQtb3ZlcmxheSJdLCAi6ZO+5o6l6LWE5rqQIikNCg0KDQpkZWYgY29tcGlsZV9qYXZhKCk6DQogICAgc291cmNlcyA9IGdsb2IuZ2xvYihvcy5wYXRoLmpvaW4oV09SS19BUFAsICJqYXZhIiwgIioqIiwgIiouamF2YSIpLCByZWN1cnNpdmU9VHJ1ZSkNCiAgICBzb3VyY2VzICs9IGdsb2IuZ2xvYihvcy5wYXRoLmpvaW4oQlVJTEQsICJnZW4iLCAiKioiLCAiKi5qYXZhIiksIHJlY3Vyc2l2ZT1UcnVlKQ0KICAgIGNwID0gQU5EUk9JRF9KQVINCiAgICBydW4oW29zLnBhdGguam9pbihKREssICJqYXZhYy5leGUiKSwgIi0tcmVsZWFzZSIsICI4IiwgIi1lbmNvZGluZyIsICJVVEYtOCIsDQogICAgICAgICAiLWNwIiwgY3AsICItZCIsIG9zLnBhdGguam9pbihCVUlMRCwgImNsYXNzZXMiKV0gKyBzb3VyY2VzLCAi57yW6K+RIEphdmEiKQ0KDQoNCmRlZiBkZXgoKToNCiAgICAjIFdpbmRvd3Mg5ZG95Luk6KGM5pyJ6ZW/5bqm6ZmQ5Yi277yM5YWI5oqK5bqU55SoIGNsYXNzIOaJk+aIkCBqYXLvvIzlho3orqkgRDgg55u05o6l5ZCDIGphcuOAgg0KICAgIGFwcF9qYXIgPSBvcy5wYXRoLmpvaW4oQlVJTEQsICJhcHBjbGFzc2VzLmphciIpDQogICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoYXBwX2phciwgInciLCB6aXBmaWxlLlpJUF9ERUZMQVRFRCkgYXMgejoNCiAgICAgICAgZm9yIGNscyBpbiBnbG9iLmdsb2Iob3MucGF0aC5qb2luKEJVSUxELCAiY2xhc3NlcyIsICIqKiIsICIqLmNsYXNzIiksIHJlY3Vyc2l2ZT1UcnVlKToNCiAgICAgICAgICAgIGFyYyA9IG9zLnBhdGgucmVscGF0aChjbHMsIG9zLnBhdGguam9pbihCVUlMRCwgImNsYXNzZXMiKSkNCiAgICAgICAgICAgIHoud3JpdGUoY2xzLCBhcmMucmVwbGFjZShvcy5zZXAsICIvIikpDQogICAgIyDlj6rmiZPljIXlupTnlKjoh6rouqvnmoQgREVY77yb56ys5LiJ5pa56L+Q6KGM5pe25pS+6L+b6K+t6Z+z5qih5Z6L5YyF5oyJ6ZyA5Yqg6L2944CCDQogICAgaW5wdXRzID0gW2FwcF9qYXJdDQogICAgcnVuKFtEOCwgIi0tbGliIiwgQU5EUk9JRF9KQVIsICItLW1pbi1hcGkiLCAiMjEiLA0KICAgICAgICAgIi0tb3V0cHV0Iiwgb3MucGF0aC5qb2luKEJVSUxELCAiZGV4IildICsgaW5wdXRzLCAi55Sf5oiQIERFWCIpDQoNCg0KZGVmIHBhY2thZ2UoKToNCiAgICBiYXNlID0gb3MucGF0aC5qb2luKEJVSUxELCAiYmFzZS5hcGsiKQ0KICAgIGZ1bGwgPSBvcy5wYXRoLmpvaW4oQlVJTEQsICJmdWxsLmFwayIpDQogICAgZGV4ZmlsZSA9IG9zLnBhdGguam9pbihCVUlMRCwgImRleCIsICJjbGFzc2VzLmRleCIpDQogICAgIyDph43mlrDlhpnkuIDpgY0gemlw77yM6YG/5YWN5ZCRIGFhcHQyIOS6p+eJqei/veWKoOaXtuS6p+eUnyBsb2NhbC9jZW50cmFsIGhlYWRlciDkuI3kuIDoh7TjgIINCiAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShiYXNlKSBhcyB6aW4sIHppcGZpbGUuWmlwRmlsZShmdWxsLCAidyIsIHppcGZpbGUuWklQX0RFRkxBVEVEKSBhcyB6Og0KICAgICAgICBmb3IgaW5mbyBpbiB6aW4uaW5mb2xpc3QoKToNCiAgICAgICAgICAgIHoud3JpdGVzdHIoaW5mbywgemluLnJlYWQoaW5mby5maWxlbmFtZSkpDQogICAgICAgIHoud3JpdGUoZGV4ZmlsZSwgImNsYXNzZXMuZGV4IikNCiAgICAgICAgIyBzaGVycGEtb25ueCDnmoQgbmF0aXZlIOW6k+S4jiBKYXZhIOi/kOihjOaXtuW3suenu+WFpeivremfs+aooeWei+WMhe+8jEFQSyDkv53mjIHovbvph4/jgIINCiAgICBydW4oW1pJUEFMSUdOLCAiLWYiLCAiLXAiLCAiNCIsIGZ1bGwsIG9zLnBhdGguam9pbihCVUlMRCwgImFsaWduZWQuYXBrIildLCAi5a+56b2QIEFQSyIpDQoNCg0KZGVmIGVuc3VyZV9rZXlzdG9yZSgpOg0KICAgIGlmIG9zLnBhdGguZXhpc3RzKEtFWVNUT1JFKToNCiAgICAgICAgcmV0dXJuDQogICAgcnVuKFtLRVlUT09MLCAiLWdlbmtleXBhaXIiLCAiLWFsaWFzIiwgImFuZHJvaWRkZWJ1Z2tleSIsICIta2V5YWxnIiwgIlJTQSIsDQogICAgICAgICAiLWtleXNpemUiLCAiMjA0OCIsICItdmFsaWRpdHkiLCAiMTAwMDAiLA0KICAgICAgICAgIi1rZXlzdG9yZSIsIEtFWVNUT1JFLCAiLXN0b3JlcGFzcyIsICJhbmRyb2lkIiwgIi1rZXlwYXNzIiwgImFuZHJvaWQiLA0KICAgICAgICAgIi1kbmFtZSIsICJDTj1Td2lmdFdvcmRzLCBPVT1TdHVkeSwgTz1Td2lmdFdvcmRzLCBMPUNOLCBTVD1DTiwgQz1DTiJdLCAi5Yib5bu6562+5ZCN5a+G6ZKlIikNCg0KDQpkZWYgc2lnbigpOg0KICAgIGVuc3VyZV9rZXlzdG9yZSgpDQogICAgcnVuKFtBUEtTSUdORVIsICJzaWduIiwgIi0ta3MiLCBLRVlTVE9SRSwgIi0ta3MtcGFzcyIsICJwYXNzOmFuZHJvaWQiLA0KICAgICAgICAgIi0ta2V5LXBhc3MiLCAicGFzczphbmRyb2lkIiwgIi0tb3V0IiwgV09SS19BUEssDQogICAgICAgICBvcy5wYXRoLmpvaW4oQlVJTEQsICJhbGlnbmVkLmFwayIpXSwgIuetvuWQjSBBUEsiKQ0KICAgIHJ1bihbQVBLU0lHTkVSLCAidmVyaWZ5IiwgV09SS19BUEtdLCAi5qCh6aqMIEFQSyIpDQogICAgc2h1dGlsLmNvcHlmaWxlKFdPUktfQVBLLCBBUEtfT1VUKQ0KICAgIHByaW50KCJBUEs6IiwgQVBLX09VVCwgb3MucGF0aC5nZXRzaXplKEFQS19PVVQpLCAiYnl0ZXMiKQ0KDQoNCk1PREVMX1NSQyA9IG9zLnBhdGguam9pbihBUFAsICJhc3NldHMiLCAidHRzX21vZGVsIikNCk1PREVMX1pJUCA9IG9zLnBhdGguam9pbihPVVRfRElSLCAi6YCf6K6w5Y2V6K+NX+ivremfs+aooeWei+WMhS56aXAiKQ0KDQoNCmRlZiBidWlsZF9ydW50aW1lX2phcigpOg0KICAgICIiIuaKiiBzaGVycGEtb25ueCDnmoQgSmF2YSDnsbvkuI4gS290bGluIOagh+WHhuW6k+WQiOW5tuaIkOS4gOS4qui/kOihjOaXtiBqYXLjgIIiIiINCiAgICBvcy5tYWtlZGlycyhCVUlMRCwgZXhpc3Rfb2s9VHJ1ZSkNCiAgICBvdXRfcGF0aCA9IG9zLnBhdGguam9pbihCVUlMRCwgInNoZXJwYS1jbGFzc2VzLmphciIpDQogICAgc2VlbiA9IHNldCgpDQogICAgd2l0aCB6aXBmaWxlLlppcEZpbGUob3V0X3BhdGgsICJ3IiwgemlwZmlsZS5aSVBfREVGTEFURUQpIGFzIG91dDoNCiAgICAgICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoQUFSKSBhcyBhYXI6DQogICAgICAgICAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShpby5CeXRlc0lPKGFhci5yZWFkKCJjbGFzc2VzLmphciIpKSkgYXMgY2o6DQogICAgICAgICAgICAgICAgZm9yIGluZm8gaW4gY2ouaW5mb2xpc3QoKToNCiAgICAgICAgICAgICAgICAgICAgaWYgaW5mby5maWxlbmFtZSBpbiBzZWVuOg0KICAgICAgICAgICAgICAgICAgICAgICAgY29udGludWUNCiAgICAgICAgICAgICAgICAgICAgc2Vlbi5hZGQoaW5mby5maWxlbmFtZSkNCiAgICAgICAgICAgICAgICAgICAgb3V0LndyaXRlc3RyKGluZm8uZmlsZW5hbWUsIGNqLnJlYWQoaW5mby5maWxlbmFtZSkpDQogICAgICAgIGlmIG9zLnBhdGguZXhpc3RzKEtPVExJTl9KQVIpOg0KICAgICAgICAgICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoS09UTElOX0pBUikgYXMga2o6DQogICAgICAgICAgICAgICAgZm9yIGluZm8gaW4ga2ouaW5mb2xpc3QoKToNCiAgICAgICAgICAgICAgICAgICAgaWYgaW5mby5maWxlbmFtZSBpbiBzZWVuOg0KICAgICAgICAgICAgICAgICAgICAgICAgY29udGludWUNCiAgICAgICAgICAgICAgICAgICAgc2Vlbi5hZGQoaW5mby5maWxlbmFtZSkNCiAgICAgICAgICAgICAgICAgICAgb3V0LndyaXRlc3RyKGluZm8uZmlsZW5hbWUsIGtqLnJlYWQoaW5mby5maWxlbmFtZSkpDQogICAgcmV0dXJuIG91dF9wYXRoDQoNCg0KZGVmIGJ1aWxkX21vZGVsX3ppcCgpOg0KICAgICIiIuaooeWeiyArIHNoZXJwYS1vbm54IOi/kOihjOaXtiArIG5hdGl2ZSDlupPljZXni6zmiZPljIXvvIxBUEsg5LiN5YaN5YaF572u6L+Z5Lqb5aSn5paH5Lu244CCIiIiDQogICAgaWYgbm90IG9zLnBhdGguaXNkaXIoTU9ERUxfU1JDKToNCiAgICAgICAgcHJpbnQoIj09PiDot7Pov4fmqKHlnovmiZPljIXvvJrmnKrmib7liLAiLCBNT0RFTF9TUkMpDQogICAgICAgIHJldHVybg0KICAgIG9zLm1ha2VkaXJzKE9VVF9ESVIsIGV4aXN0X29rPVRydWUpDQogICAgaWYgb3MucGF0aC5leGlzdHMoTU9ERUxfWklQKToNCiAgICAgICAgb3MucmVtb3ZlKE1PREVMX1pJUCkNCiAgICBydW50aW1lX2phciA9IGJ1aWxkX3J1bnRpbWVfamFyKCkNCiAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShNT0RFTF9aSVAsICJ3IiwgemlwZmlsZS5aSVBfREVGTEFURUQpIGFzIHo6DQogICAgICAgIGZvciByb290LCBfLCBmaWxlcyBpbiBvcy53YWxrKE1PREVMX1NSQyk6DQogICAgICAgICAgICBmb3IgZiBpbiBmaWxlczoNCiAgICAgICAgICAgICAgICBmdWxsID0gb3MucGF0aC5qb2luKHJvb3QsIGYpDQogICAgICAgICAgICAgICAgYXJjID0gInR0c19tb2RlbC8iICsgb3MucGF0aC5yZWxwYXRoKGZ1bGwsIE1PREVMX1NSQykucmVwbGFjZShvcy5zZXAsICIvIikNCiAgICAgICAgICAgICAgICB6LndyaXRlKGZ1bGwsIGFyYykNCiAgICAgICAgei53cml0ZShydW50aW1lX2phciwgInR0c19tb2RlbC8iICsgUlVOVElNRV9KQVJfTkFNRSkNCiAgICAgICAgd2l0aCB6aXBmaWxlLlppcEZpbGUoQUFSKSBhcyBhYXI6DQogICAgICAgICAgICBmb3IgbmFtZSBpbiBhYXIubmFtZWxpc3QoKToNCiAgICAgICAgICAgICAgICBpZiBub3QgbmFtZS5zdGFydHN3aXRoKCJqbmkvIikgb3Igbm90IG5hbWUuZW5kc3dpdGgoIi5zbyIpOg0KICAgICAgICAgICAgICAgICAgICBjb250aW51ZQ0KICAgICAgICAgICAgICAgIHBhcnRzID0gbmFtZS5zcGxpdCgiLyIpDQogICAgICAgICAgICAgICAgaWYgbGVuKHBhcnRzKSAhPSAzIG9yIHBhcnRzWzFdIG5vdCBpbiBPRkZMSU5FX0FCSVM6DQogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlDQogICAgICAgICAgICAgICAgei53cml0ZXN0cigidHRzX21vZGVsL25hdGl2ZS8iICsgcGFydHNbMV0gKyAiLyIgKyBwYXJ0c1syXSwNCiAgICAgICAgICAgICAgICAgICAgICAgICAgIGFhci5yZWFkKG5hbWUpKQ0KICAgIHByaW50KCLmqKHlnovljIU6IiwgTU9ERUxfWklQLCBvcy5wYXRoLmdldHNpemUoTU9ERUxfWklQKSwgImJ5dGVzIikNCg0KDQppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOg0KICAgIGZvciBwIGluIChBQVBUMiwgRDgsIFpJUEFMSUdOLCBBUEtTSUdORVIsIEFORFJPSURfSkFSKToNCiAgICAgICAgaWYgbm90IG9zLnBhdGguZXhpc3RzKHApOg0KICAgICAgICAgICAgcmFpc2UgU3lzdGVtRXhpdCgi57y65bCR5p6E5bu65bel5YW377yaIiArIHApDQogICAgYnVpbGRfbW9kZWxfemlwKCkNCiAgICBjbGVhbigpDQogICAgcHJlcGFyZV9hYXIoKQ0KICAgIGNvbXBpbGVfcmVzb3VyY2VzKCkNCiAgICBjb21waWxlX2phdmEoKQ0KICAgIGRleCgpDQogICAgcGFja2FnZSgpDQogICAgc2lnbigpDQoNCg0KDQoNCg0KDQo=
+﻿# -*- coding: utf-8 -*-
+"""Build the APK directly with Android SDK tools (no Gradle/Maven needed).
+
+aapt2 on Windows cannot reliably read non-ASCII directories, so the build is
+performed in an ASCII-only work directory under D:/APP/AI APP and the final
+APK is copied back to the Chinese project path afterwards.
+"""
+import io, os, glob, shutil, subprocess, zipfile
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+APP = os.path.join(ROOT, "app", "src", "main")
+VERSION = "2.4.2"
+WORK = r"D:/APP/AI APP/buildwork/swiftwords_v" + VERSION.replace(".", "")
+WORK_APP = os.path.join(WORK, "app", "src", "main")
+BUILD = os.path.join(WORK, "build")
+OUT_DIR = r"D:/项目/速记单词/打包输出"
+SDK = r"D:/APP/AI APP/android-sdk"
+BT = os.path.join(SDK, "build-tools", "35.0.0")
+JDK = r"D:/APP/AI APP/jdk17/jdk-17.0.21.1+2/bin"
+ANDROID_JAR = os.path.join(SDK, "platforms", "android-35", "android.jar")
+AAPT2 = os.path.join(BT, "aapt2.exe")
+D8 = os.path.join(BT, "d8.bat")
+ZIPALIGN = os.path.join(BT, "zipalign.exe")
+APKSIGNER = os.path.join(BT, "apksigner.bat")
+KEYTOOL = os.path.join(JDK, "keytool.exe")
+# 固定签名密钥，绝不能跟着版本化构建目录一起变，否则新版本无法覆盖安装旧版本。
+# 该文件与 v1.2 使用同一把密钥；如丢失，后续 APK 只能卸载重装（会丢数据）。
+KEYSTORE = r"D:/APP/AI APP/buildwork/swiftwords_signing.keystore"
+# 内置离线神经语音：官方 AAR 与英文 int8 模型都放在工程内，随源码一起交付。
+AAR = os.path.join(ROOT, "app", "libs", "sherpa-onnx.aar")
+KOTLIN_JAR = os.path.join(ROOT, "app", "libs", "kotlin-stdlib.jar")
+RUNTIME_JAR_NAME = "sherpa-classes.jar"
+AAR_WORK = os.path.join(BUILD, "aar")
+AAR_CLASSES = os.path.join(BUILD, "aar_classes")
+KOTLIN_CLASSES = os.path.join(BUILD, "kotlin_classes")
+JNI_WORK = os.path.join(BUILD, "jniLibs")
+OFFLINE_ABIS = ("arm64-v8a", "armeabi-v7a")
+WORK_APK = os.path.join(WORK, "signed.apk")
+APK_OUT = os.path.join(OUT_DIR, "速记单词_v2.4.2.apk")
+
+env = os.environ.copy()
+env["JAVA_HOME"] = os.path.dirname(JDK)
+env["PATH"] = JDK + os.pathsep + env.get("PATH", "")
+
+
+def run(cmd, desc):
+    print("==>", desc)
+    subprocess.run(cmd, check=True, env=env, cwd=WORK)
+
+
+def clean():
+    # Reuse the ASCII work directory; remove only stale single-file build outputs
+    # so old resource qualifiers never leak into a new APK.
+    os.makedirs(WORK, exist_ok=True)
+    os.makedirs(os.path.join(WORK_APP, "java"), exist_ok=True)
+    shutil.copytree(APP, WORK_APP, dirs_exist_ok=True)
+    # 语音模型与本体拆分：APK 不再内置 tts_model，改为单独的 zip 交付。
+    model_in_work = os.path.join(WORK_APP, "assets", "tts_model")
+    if os.path.isdir(model_in_work):
+        shutil.rmtree(model_in_work)
+    os.makedirs(os.path.join(BUILD, "gen"), exist_ok=True)
+    os.makedirs(os.path.join(BUILD, "classes"), exist_ok=True)
+    os.makedirs(os.path.join(BUILD, "dex"), exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for name in ("res.zip", "base.apk", "aligned.apk"):
+        p = os.path.join(BUILD, name)
+        if os.path.exists(p):
+            os.remove(p)
+
+
+def prepare_aar():
+    """解包 sherpa-onnx AAR；只保留手机常用 ABI，控制 APK 体积。"""
+    if not os.path.exists(AAR):
+        print("==> 跳过内置语音：未找到", AAR)
+        return
+    print("==> 准备内置语音库")
+    with zipfile.ZipFile(AAR) as z:
+        z.extractall(AAR_WORK)
+    classes_jar = os.path.join(AAR_WORK, "classes.jar")
+    if os.path.exists(classes_jar):
+        with zipfile.ZipFile(classes_jar) as z:
+            z.extractall(AAR_CLASSES)
+    if os.path.exists(KOTLIN_JAR):
+        with zipfile.ZipFile(KOTLIN_JAR) as z:
+            z.extractall(KOTLIN_CLASSES)
+    for abi in OFFLINE_ABIS:
+        src_dir = os.path.join(AAR_WORK, "jni", abi)
+        dst_dir = os.path.join(JNI_WORK, abi)
+        if not os.path.isdir(src_dir):
+            continue
+        os.makedirs(dst_dir, exist_ok=True)
+        for so in glob.glob(os.path.join(src_dir, "*.so")):
+            shutil.copyfile(so, os.path.join(dst_dir, os.path.basename(so)))
+
+
+def compile_resources():
+    res_zip = os.path.join(BUILD, "res.zip")
+    run([AAPT2, "compile", "--dir", os.path.join(WORK_APP, "res"), "-o", res_zip], "编译资源")
+    run([AAPT2, "link",
+         "-o", os.path.join(BUILD, "base.apk"),
+         "-I", ANDROID_JAR,
+         "--manifest", os.path.join(WORK_APP, "AndroidManifest.xml"),
+         "-A", os.path.join(WORK_APP, "assets"),
+         "-R", res_zip,
+         "--java", os.path.join(BUILD, "gen"),
+         "--min-sdk-version", "21",
+         "--target-sdk-version", "35",
+         "--version-code", "17",
+         "--version-name", "2.4.2",
+         "--auto-add-overlay"], "链接资源")
+
+
+def compile_java():
+    sources = glob.glob(os.path.join(WORK_APP, "java", "**", "*.java"), recursive=True)
+    sources += glob.glob(os.path.join(BUILD, "gen", "**", "*.java"), recursive=True)
+    cp = ANDROID_JAR
+    run([os.path.join(JDK, "javac.exe"), "--release", "8", "-encoding", "UTF-8",
+         "-cp", cp, "-d", os.path.join(BUILD, "classes")] + sources, "编译 Java")
+
+
+def dex():
+    # Windows 命令行有长度限制，先把应用 class 打成 jar，再让 D8 直接吃 jar。
+    app_jar = os.path.join(BUILD, "appclasses.jar")
+    with zipfile.ZipFile(app_jar, "w", zipfile.ZIP_DEFLATED) as z:
+        for cls in glob.glob(os.path.join(BUILD, "classes", "**", "*.class"), recursive=True):
+            arc = os.path.relpath(cls, os.path.join(BUILD, "classes"))
+            z.write(cls, arc.replace(os.sep, "/"))
+    # 只打包应用自身的 DEX；第三方运行时放进语音模型包按需加载。
+    inputs = [app_jar]
+    run([D8, "--lib", ANDROID_JAR, "--min-api", "21",
+         "--output", os.path.join(BUILD, "dex")] + inputs, "生成 DEX")
+
+
+def package():
+    base = os.path.join(BUILD, "base.apk")
+    full = os.path.join(BUILD, "full.apk")
+    dexfile = os.path.join(BUILD, "dex", "classes.dex")
+    # 重新写一遍 zip，避免向 aapt2 产物追加时产生 local/central header 不一致。
+    with zipfile.ZipFile(base) as zin, zipfile.ZipFile(full, "w", zipfile.ZIP_DEFLATED) as z:
+        for info in zin.infolist():
+            z.writestr(info, zin.read(info.filename))
+        z.write(dexfile, "classes.dex")
+        # sherpa-onnx 的 native 库与 Java 运行时已移入语音模型包，APK 保持轻量。
+    run([ZIPALIGN, "-f", "-p", "4", full, os.path.join(BUILD, "aligned.apk")], "对齐 APK")
+
+
+def ensure_keystore():
+    if os.path.exists(KEYSTORE):
+        return
+    run([KEYTOOL, "-genkeypair", "-alias", "androiddebugkey", "-keyalg", "RSA",
+         "-keysize", "2048", "-validity", "10000",
+         "-keystore", KEYSTORE, "-storepass", "android", "-keypass", "android",
+         "-dname", "CN=SwiftWords, OU=Study, O=SwiftWords, L=CN, ST=CN, C=CN"], "创建签名密钥")
+
+
+def sign():
+    ensure_keystore()
+    run([APKSIGNER, "sign", "--ks", KEYSTORE, "--ks-pass", "pass:android",
+         "--key-pass", "pass:android", "--out", WORK_APK,
+         os.path.join(BUILD, "aligned.apk")], "签名 APK")
+    run([APKSIGNER, "verify", WORK_APK], "校验 APK")
+    shutil.copyfile(WORK_APK, APK_OUT)
+    print("APK:", APK_OUT, os.path.getsize(APK_OUT), "bytes")
+
+
+MODEL_SRC = os.path.join(APP, "assets", "tts_model")
+MODEL_ZIP = os.path.join(OUT_DIR, "速记单词_语音模型包.zip")
+
+
+def build_runtime_jar():
+    """把 sherpa-onnx 的 Java 类与 Kotlin 标准库合并成一个运行时 jar。"""
+    os.makedirs(BUILD, exist_ok=True)
+    out_path = os.path.join(BUILD, "sherpa-classes.jar")
+    seen = set()
+    with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as out:
+        with zipfile.ZipFile(AAR) as aar:
+            with zipfile.ZipFile(io.BytesIO(aar.read("classes.jar"))) as cj:
+                for info in cj.infolist():
+                    if info.filename in seen:
+                        continue
+                    seen.add(info.filename)
+                    out.writestr(info.filename, cj.read(info.filename))
+        if os.path.exists(KOTLIN_JAR):
+            with zipfile.ZipFile(KOTLIN_JAR) as kj:
+                for info in kj.infolist():
+                    if info.filename in seen:
+                        continue
+                    seen.add(info.filename)
+                    out.writestr(info.filename, kj.read(info.filename))
+    return out_path
+
+
+def build_model_zip():
+    """模型 + sherpa-onnx 运行时 + native 库单独打包，APK 不再内置这些大文件。"""
+    if not os.path.isdir(MODEL_SRC):
+        print("==> 跳过模型打包：未找到", MODEL_SRC)
+        return
+    os.makedirs(OUT_DIR, exist_ok=True)
+    if os.path.exists(MODEL_ZIP):
+        os.remove(MODEL_ZIP)
+    runtime_jar = build_runtime_jar()
+    with zipfile.ZipFile(MODEL_ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(MODEL_SRC):
+            for f in files:
+                full = os.path.join(root, f)
+                arc = "tts_model/" + os.path.relpath(full, MODEL_SRC).replace(os.sep, "/")
+                z.write(full, arc)
+        z.write(runtime_jar, "tts_model/" + RUNTIME_JAR_NAME)
+        with zipfile.ZipFile(AAR) as aar:
+            for name in aar.namelist():
+                if not name.startswith("jni/") or not name.endswith(".so"):
+                    continue
+                parts = name.split("/")
+                if len(parts) != 3 or parts[1] not in OFFLINE_ABIS:
+                    continue
+                z.writestr("tts_model/native/" + parts[1] + "/" + parts[2],
+                           aar.read(name))
+    print("模型包:", MODEL_ZIP, os.path.getsize(MODEL_ZIP), "bytes")
+
+
+if __name__ == "__main__":
+    for p in (AAPT2, D8, ZIPALIGN, APKSIGNER, ANDROID_JAR):
+        if not os.path.exists(p):
+            raise SystemExit("缺少构建工具：" + p)
+    build_model_zip()
+    clean()
+    prepare_aar()
+    compile_resources()
+    compile_java()
+    dex()
+    package()
+    sign()
+
+
+
+
+
+
