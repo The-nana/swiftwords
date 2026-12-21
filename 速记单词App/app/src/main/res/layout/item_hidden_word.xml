@@ -6,6 +6,14 @@
     android:orientation="horizontal"
     android:padding="12dp">
 
+    <CheckBox
+        android:id="@+id/itemHiddenCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginRight="6dp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"

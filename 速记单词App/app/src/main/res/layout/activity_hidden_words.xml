@@ -34,6 +34,65 @@
             android:text="共 0 条"
             android:textColor="?attr/textSubColor" />
 
+        <Button
+            android:id="@+id/btnHiddenMulti"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/chip_bg"
+            android:stateListAnimator="@null"
+            android:text="多选"
+            android:textAllCaps="false"
+            android:textColor="?attr/textColorCustom"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:id="@+id/hiddenBatchBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnHiddenAll"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="全选"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnHiddenRestoreSelected"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/chip_bg"
+                android:stateListAnimator="@null"
+                android:text="批量恢复"
+                android:textAllCaps="false"
+                android:textColor="?attr/textColorCustom"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnHiddenPurgeSelected"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/danger_btn"
+                android:stateListAnimator="@null"
+                android:text="批量彻底删除"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
         <ListView
             android:id="@+id/lstHidden"
             android:layout_width="match_parent"

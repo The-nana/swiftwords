@@ -465,7 +465,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/chip_bg"
                     android:stateListAnimator="@null"
-                    android:text="真人"
+                    android:text="预设一"
                     android:textAllCaps="false"
                     android:textColor="?attr/textColorCustom"
                     android:textSize="12sp" />
@@ -478,7 +478,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/chip_bg"
                     android:stateListAnimator="@null"
-                    android:text="少年"
+                    android:text="预设二"
                     android:textAllCaps="false"
                     android:textColor="?attr/textColorCustom"
                     android:textSize="12sp" />
@@ -491,7 +491,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/chip_bg"
                     android:stateListAnimator="@null"
-                    android:text="少女"
+                    android:text="预设三"
                     android:textAllCaps="false"
                     android:textColor="?attr/textColorCustom"
                     android:textSize="12sp" />
@@ -504,7 +504,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/chip_bg"
                     android:stateListAnimator="@null"
-                    android:text="萝莉"
+                    android:text="预设四"
                     android:textAllCaps="false"
                     android:textColor="?attr/textColorCustom"
                     android:textSize="12sp" />
@@ -529,7 +529,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:gravity="center"
-                android:text="音色通过音调实现：真人=原声，少年/少女/萝莉逐级升调；内置离线语音与系统语音均生效。"
+                android:text="四个预设对应不同音调，可拖动下方滑块微调；内置离线语音与系统语音均生效。"
                 android:textColor="?attr/textSubColor"
                 android:textSize="11sp" />
 
@@ -800,7 +800,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:lineSpacingExtra="3dp"
-                android:text="本软件使用 AI 软件进行编辑，使用如下：Deepseek Harness（DeepSeek-V4.1-Flash-1017 和 DeepSeek-V4.1-Flash-1214）；WorkBuddy（Hy4 flash 和 Hy4）。"
+                android:text="本软件使用 AI 软件进行编辑，使用如下：Deepseek Harness (DeepSeek-V4.1-Flash-1017 和 DeepSeek-V4.1-Flash-1214)；WorkBuddy (Hy4 flash 和 Hy4)"
                 android:textColor="?attr/textSubColor"
                 android:textSize="12sp" />
 
@@ -912,6 +912,16 @@
                 android:text="语音模型包内包含第三方运行时与模型，具体许可以各上游项目为准。"
                 android:textColor="?attr/textSubColor"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="本软件使用 AI 软件进行编辑\nDeepseek Harness (DeepSeek-V4.1-Flash-1017 / DeepSeek-V4.1-Flash-1214)\nWorkBuddy (Hy4 flash / Hy4)"
+                android:textColor="#999999"
+                android:textSize="11sp" />
         </LinearLayout>
 
     </LinearLayout>

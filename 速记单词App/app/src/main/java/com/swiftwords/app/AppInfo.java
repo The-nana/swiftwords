@@ -5,8 +5,8 @@ public final class AppInfo {
     private AppInfo() {
     }
 
-    public static final String VERSION = "2.4.2";
-    public static final int VERSION_CODE = 18;
+    public static final String VERSION = "2.5.0";
+    public static final int VERSION_CODE = 19;
 
     public static final String REPO_OWNER = "The-nana";
     public static final String REPO_NAME = "swiftwords";
@@ -17,7 +17,8 @@ public final class AppInfo {
     public static final String DESCRIPTION =
             "速记单词是一款离线优先的英语单词记忆工具：内置 8637 条高中必背词及变形词，"
                     + "支持原形辨析、变形辨析、中译英、权重抽题、艾宾浩斯历史复习、词库编辑与导入导出；"
-                    + "可自定义停留超时加权与语速、控制输入法自动弹出，导出错题本 Excel，作者 The_Nana。";
+                    + "可自定义停留超时加权与语速、控制输入法自动弹出，导出错题本 Excel，"
+                    + "隐藏词支持多选批量操作，作者 The_Nana。";
 
     public static final String AUTHOR = "The_Nana";
 }

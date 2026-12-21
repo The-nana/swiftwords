@@ -303,9 +303,9 @@ public class SettingsDetailActivity extends BaseActivity {
             public void onStopTrackingTouch(SeekBar s) { rebuildSpeechForPitch(); }
         });
         findViewById(R.id.btnVoiceAdult).setOnClickListener(v -> setPitchPreset(1.0f, pitch, pitchLabel));
-        findViewById(R.id.btnVoiceTeen).setOnClickListener(v -> setPitchPreset(1.15f, pitch, pitchLabel));
-        findViewById(R.id.btnVoiceGirl).setOnClickListener(v -> setPitchPreset(1.3f, pitch, pitchLabel));
-        findViewById(R.id.btnVoiceLoli).setOnClickListener(v -> setPitchPreset(1.5f, pitch, pitchLabel));
+        findViewById(R.id.btnVoiceTeen).setOnClickListener(v -> setPitchPreset(1.12f, pitch, pitchLabel));
+        findViewById(R.id.btnVoiceGirl).setOnClickListener(v -> setPitchPreset(1.25f, pitch, pitchLabel));
+        findViewById(R.id.btnVoiceLoli).setOnClickListener(v -> setPitchPreset(1.4f, pitch, pitchLabel));
 
         SeekBar delay = findViewById(R.id.seekSpeakDelay);
         TextView delayLabel = findViewById(R.id.txtSpeakDelayValue);
@@ -407,7 +407,7 @@ public class SettingsDetailActivity extends BaseActivity {
     }
 
     private String pitchText(float v) {
-        String tag = v < 0.9f ? "低沉" : (v < 1.08f ? "真人原声" : (v < 1.22f ? "少年" : (v < 1.42f ? "少女" : "萝莉")));
+        String tag = v < 1.06f ? "预设一" : (v < 1.19f ? "预设二" : (v < 1.33f ? "预设三" : "预设四"));
         return String.format(java.util.Locale.getDefault(), "音调 %.2f× · %s", v, tag);
     }
 
