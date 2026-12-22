@@ -24,12 +24,18 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
+import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class QuizActivity extends BaseActivity {
 
@@ -56,6 +62,10 @@ public class QuizActivity extends BaseActivity {
     private int idleSteps;
     private double startWeight;
     private boolean answeredCurrent, revealedByHint, finished;
+    private String sessionId;
+    private String lastResult;
+    private boolean reviewPaused;
+    private long pauseAt;
     private final StringBuilder detail = new StringBuilder();
     private final Handler handler = new Handler();
     private Runnable ticker;
@@ -68,6 +78,7 @@ public class QuizActivity extends BaseActivity {
     private LinearLayout answerCard, variantCard;
     private EditText edtAnswer;
     private Button btnDontKnow, btnCheck, btnNext, btnShowBase;
+    private ImageButton btnQuizReview;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,6 +86,8 @@ public class QuizActivity extends BaseActivity {
         setLayout(R.layout.activity_quiz);
         db = Db.get(this);
         db.ensureSeeded();
+        sessionId = getIntent().getStringExtra("sessionId");
+        if (sessionId == null || sessionId.isEmpty()) sessionId = UUID.randomUUID().toString();
         mode = getIntent().getStringExtra("mode");
         poolWords = getIntent().getStringArrayExtra("poolWords");
         kind = getIntent().getStringExtra("kind");
@@ -126,6 +139,8 @@ public class QuizActivity extends BaseActivity {
         btnNext.setOnClickListener(v -> nextQuestion());
         btnShowBase.setOnClickListener(v -> showBase(true));
         ((ImageButton) findViewById(R.id.btnQuizSettings)).setOnClickListener(v -> openWordSettings());
+        btnQuizReview = findViewById(R.id.btnQuizReview);
+        if (btnQuizReview != null) btnQuizReview.setOnClickListener(v -> openReview());
         findViewById(R.id.btnSpeak).setOnClickListener(v -> speakWord());
         findViewById(R.id.btnSpeak).setVisibility("C".equals(mode) ? View.GONE : View.VISIBLE);
 
@@ -141,17 +156,20 @@ public class QuizActivity extends BaseActivity {
         if (timeMode) endTime = startTime + targetValue * 60_000L;
         txtCountdown.setVisibility(timeMode ? View.VISIBLE : View.GONE);
         if (timeMode) updateCountdown();
-        buildPool();
-        if (retest) {
-            // 全部重测词逐个测试一遍，题量就是实际命中的词数，不进配置页。
-            retestIndex = 0;
-            targetValue = pool.size();
-            txtProgress.setText("正在答第 1 题 / 共 " + targetValue + " 题");
+        if (!restoreSession()) {
+            buildPool();
+            if (retest) {
+                // 全部重测词逐个测试一遍，题量就是实际命中的词数，不进配置页。
+                retestIndex = 0;
+                targetValue = pool.size();
+                txtProgress.setText("正在答第 1 题 / 共 " + targetValue + " 题");
+            }
+            showQuestion();
         }
         ticker = new Runnable() {
             @Override
             public void run() {
-                if (finished) return;
+                if (finished || reviewPaused) return;
                 if (timeMode) {
                     updateCountdown();
                     if (System.currentTimeMillis() >= endTime) {
@@ -164,7 +182,6 @@ public class QuizActivity extends BaseActivity {
             }
         };
         handler.postDelayed(ticker, 1000);
-        showQuestion();
     }
 
     private InputFilter chineseOnlyFilter() {
@@ -238,7 +255,12 @@ public class QuizActivity extends BaseActivity {
         answeredCurrent = false;
         revealedByHint = false;
         idleSteps = 0;
+        lastResult = null;
         current = pickWord();
+        if (current == null) {
+            finishTest(false);
+            return;
+        }
         startWeight = current.weight;
         questionStartTime = System.currentTimeMillis();
         if (!noWeight()) {
@@ -248,7 +270,11 @@ public class QuizActivity extends BaseActivity {
 
         baseWord = null;
         if ("B".equals(mode) && current.baseId != null) baseWord = db.findWord(current.baseId);
+        renderQuestion();
+        saveSession();
+    }
 
+    private void renderQuestion() {
         if ("C".equals(mode)) {
             String cn = "";
             for (String m : current.allMeanings()) {
@@ -300,6 +326,105 @@ public class QuizActivity extends BaseActivity {
     private void updateWeightLabel() {
         if (current == null) return;
         txtWeight.setText(String.format(Locale.getDefault(), "权重 %.3f", current.weight));
+    }
+
+    /** 屏幕旋转 / 进程重建时恢复同一场测试，避免题库刷新、计时归零。 */
+    private boolean restoreSession() {
+        JSONObject o = QuizSession.load(this);
+        if (o == null) return false;
+        if (!sessionId.equals(o.optString("sessionId"))) return false;
+        if (!mode.equals(o.optString("mode")) || timeMode != o.optBoolean("timeMode")
+                || retest != o.optBoolean("retest") || targetValue != o.optInt("targetValue")) return false;
+        try {
+            pool = new ArrayList<>();
+            JSONArray ids = o.optJSONArray("poolIds");
+            if (ids != null) {
+                for (int i = 0; i < ids.length(); i++) {
+                    Word w = db.findWord(ids.getString(i));
+                    if (w != null) pool.add(w);
+                }
+            }
+            if (pool.isEmpty()) return false;
+            answered = o.optInt("answered");
+            correct = o.optInt("correct");
+            wrong = o.optInt("wrong");
+            skipped = o.optInt("skipped");
+            retestIndex = o.optInt("retestIndex");
+            idleSteps = o.optInt("idleSteps");
+            startWeight = o.optDouble("startWeight", 0.5);
+            startTime = o.optLong("startTime", System.currentTimeMillis());
+            endTime = o.optLong("endTime", startTime);
+            questionStartTime = o.optLong("questionStartTime", System.currentTimeMillis());
+            answeredCurrent = o.optBoolean("answeredCurrent");
+            revealedByHint = o.optBoolean("revealedByHint");
+            lastResult = o.optString("lastResult", "");
+            detail.setLength(0);
+            detail.append(o.optString("detail", ""));
+            current = db.findWord(o.optString("currentId", ""));
+            if (current == null) return false;
+            baseWord = ("B".equals(mode) && current.baseId != null) ? db.findWord(current.baseId) : null;
+            if (retest) targetValue = pool.size();
+            txtProgress.setText(timeMode ? "正在答第 " + (answered + 1) + " 题"
+                    : "正在答第 " + (answered + 1) + " 题 / 共 " + targetValue + " 题");
+            if (answeredCurrent) {
+                edtAnswer.setText(o.optString("input", ""));
+                Result r = "WRONG".equals(lastResult) ? Result.WRONG
+                        : ("SKIP".equals(lastResult) ? Result.SKIP : Result.OK);
+                showResult(r);
+                if (revealedByHint && baseWord != null) {
+                    txtBase.setText("原形：" + baseWord.word);
+                    txtBase.setVisibility(View.VISIBLE);
+                    btnShowBase.setVisibility(View.GONE);
+                }
+            } else {
+                renderQuestion();
+                edtAnswer.setText(o.optString("input", ""));
+                if (revealedByHint && baseWord != null) {
+                    txtBase.setText("原形：" + baseWord.word);
+                    txtBase.setVisibility(View.VISIBLE);
+                    btnShowBase.setVisibility(View.GONE);
+                }
+            }
+            updateCountdown();
+            return true;
+        } catch (Exception e) {
+            QuizSession.clear(this);
+            return false;
+        }
+    }
+
+    private void saveSession() {
+        if (finished) return;
+        try {
+            JSONObject o = new JSONObject();
+            o.put("sessionId", sessionId);
+            o.put("mode", mode);
+            o.put("kind", kind);
+            o.put("targetValue", targetValue);
+            o.put("timeMode", timeMode);
+            o.put("retest", retest);
+            o.put("retestIndex", retestIndex);
+            o.put("answered", answered);
+            o.put("correct", correct);
+            o.put("wrong", wrong);
+            o.put("skipped", skipped);
+            o.put("idleSteps", idleSteps);
+            o.put("startWeight", startWeight);
+            o.put("startTime", startTime);
+            o.put("endTime", endTime);
+            o.put("questionStartTime", questionStartTime);
+            o.put("answeredCurrent", answeredCurrent);
+            o.put("revealedByHint", revealedByHint);
+            o.put("lastResult", lastResult == null ? "" : lastResult);
+            o.put("detail", detail.toString());
+            o.put("input", edtAnswer == null ? "" : edtAnswer.getText().toString());
+            JSONArray ids = new JSONArray();
+            if (pool != null) for (Word w : pool) ids.put(w.id);
+            o.put("poolIds", ids);
+            o.put("currentId", current == null ? "" : current.id);
+            QuizSession.save(this, o);
+        } catch (Exception ignored) {
+        }
     }
 
     /** 计时模式：底部倒计时；输入法弹出时这一行会被键盘遮住。 */
@@ -358,6 +483,7 @@ public class QuizActivity extends BaseActivity {
         if (changed) {
             db.updateWeight(current.id, current.weight);
             updateWeightLabel();
+            saveSession();
         }
     }
 
@@ -372,6 +498,7 @@ public class QuizActivity extends BaseActivity {
         txtBase.setText("原形：" + baseWord.word);
         txtBase.setVisibility(View.VISIBLE);
         btnShowBase.setVisibility(View.GONE);
+        saveSession();
     }
 
     private void checkAnswer() {
@@ -389,16 +516,19 @@ public class QuizActivity extends BaseActivity {
             if (!weightFrozen) current.weight = Math.max(0, current.weight * 0.8);
             correct++;
             detail.append(current.word).append(" 正确\n");
+            lastResult = "OK";
             showResult(Result.OK);
         } else {
             if (!input.isEmpty() && !current.wrongInputs.contains(input)) current.wrongInputs.add(input);
             if (!weightFrozen) current.weight = Math.min(1, current.weight + (1 - current.weight) * 0.5);
             wrong++;
             detail.append(current.word).append(" 错误：").append(input).append("\n");
+            lastResult = "WRONG";
             showResult(Result.WRONG);
         }
         if (!weightFrozen) db.updateWord(current);
         updateWeightLabel();
+        saveSession();
     }
 
     private boolean matchesChinese(String input) {
@@ -480,8 +610,10 @@ public class QuizActivity extends BaseActivity {
         skipped++;
         if (!weightFrozen) db.updateWord(current);
         detail.append(current.word).append(" 不会\n");
+        lastResult = "SKIP";
         updateWeightLabel();
         showResult(Result.SKIP);
+        saveSession();
     }
 
     private enum Result {OK, WRONG, SKIP}
@@ -722,6 +854,7 @@ public class QuizActivity extends BaseActivity {
                     startWeight = current.weight;
                     db.updateWeight(current.id, current.weight);
                     updateWeightLabel();
+                    saveSession();
                 })
                 .setNegativeButton("取消", null)
                 .setNeutralButton("退出测试", (d, w) -> finishTest(true))
@@ -775,6 +908,8 @@ public class QuizActivity extends BaseActivity {
     private void finalizeTest(boolean interrupted) {
         finished = true;
         handler.removeCallbacks(ticker);
+        QuizSession.clear(this);
+        if (btnQuizReview != null) btnQuizReview.setEnabled(false);
         if (!retest) db.decrementCooldowns();
         int seconds = (int) ((System.currentTimeMillis() - startTime) / 1000);
         Db.HistoryRecord h = new Db.HistoryRecord();
@@ -840,8 +975,116 @@ public class QuizActivity extends BaseActivity {
         bar.setLayoutParams(lp);
     }
 
+    private static final Pattern DETAIL_LINE = Pattern.compile("^(\\S+)\\s+(正确|错误：(.*)|不会)$");
+
+    /** 从本轮明细中提取已答题目：{单词, 结果, 错写输入}，顺序即作答顺序。 */
+    private List<String[]> reviewItems() {
+        List<String[]> items = new ArrayList<>();
+        for (String line : detail.toString().split("\n")) {
+            Matcher m = DETAIL_LINE.matcher(line.trim());
+            if (!m.matches()) continue;
+            String status = m.group(2);
+            String input = m.group(3) == null ? "" : m.group(3);
+            items.add(new String[]{m.group(1), status, input});
+        }
+        return items;
+    }
+
+    private void pauseReviewTimer() {
+        if (reviewPaused) return;
+        reviewPaused = true;
+        pauseAt = System.currentTimeMillis();
+        handler.removeCallbacks(ticker);
+        hideKeyboard();
+    }
+
+    private void resumeReviewTimer() {
+        if (!reviewPaused) return;
+        reviewPaused = false;
+        long delta = System.currentTimeMillis() - pauseAt;
+        endTime += delta;
+        questionStartTime += delta;
+        handler.removeCallbacks(ticker);
+        handler.postDelayed(ticker, 1000);
+        if (timeMode) updateCountdown();
+    }
+
+    /** 左下角菜单：只回看已答题目，显示正确释义；不提供跳转到后续题目的入口。 */
+    private void openReview() {
+        if (finished || current == null) return;
+        final List<String[]> items = reviewItems();
+        if (items.isEmpty()) {
+            Toast.makeText(this, "还没有已答题目", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        pauseReviewTimer();
+        String[] labels = new String[items.size()];
+        for (int i = 0; i < items.size(); i++) {
+            String[] it = items.get(i);
+            String mark = "正确".equals(it[1]) ? "✓" : ("不会".equals(it[1]) ? "—" : "✗");
+            labels[i] = (i + 1) + ". " + mark + "  " + it[0]
+                    + (it[2].isEmpty() ? "" : "  （作答：" + it[2] + "）");
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("已答题目回看 · 共 " + items.size() + " 题")
+                .setItems(labels, (d, which) -> showReviewWord(items.get(which)))
+                .setNegativeButton("关闭", null)
+                .setOnDismissListener(d -> resumeReviewTimer())
+                .show();
+    }
+
+    private void showReviewWord(String[] item) {
+        Word w = db.findWordByWord(item[0]);
+        if (w == null) return;
+        View v = getLayoutInflater().inflate(R.layout.dialog_review_word, null);
+        ((TextView) v.findViewById(R.id.txtRvWord)).setText(w.word);
+        ((TextView) v.findViewById(R.id.txtRvPhonetic)).setText(w.phonetic == null ? "" : w.phonetic);
+        ((TextView) v.findViewById(R.id.txtRvResult)).setText(
+                "正确".equals(item[1]) ? "✓ 正确" : ("不会".equals(item[1]) ? "— 不会" : "✗ 错误"));
+        TextView inp = v.findViewById(R.id.txtRvInput);
+        if (item[2] != null && !item[2].isEmpty()) {
+            inp.setText("你的作答：" + item[2]);
+            inp.setVisibility(View.VISIBLE);
+        }
+        ((TextView) v.findViewById(R.id.txtRvAnswerTitle)).setText(
+                "C".equals(mode) ? "正确答案" : "正确翻译");
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        if ("C".equals(mode)) sb.append(w.word).append('\n').append(w.meaningDisplay());
+        else sb.append(w.meaningDisplay());
+        WordDisplay.appendExtras(sb, w, WordDisplay.checked(this));
+        ((TextView) v.findViewById(R.id.txtRvAnswer)).setText(sb);
+        Word ex = w.hasExample() ? w : (w.baseId != null ? db.findWord(w.baseId) : null);
+        TextView txtEx = v.findViewById(R.id.txtRvExample);
+        if (ex != null && ex.hasExample()) {
+            StringBuilder es = new StringBuilder("例句：").append(ex.exampleSentence());
+            String cn = ex.exampleTranslationText();
+            if (!cn.isEmpty()) es.append('\n').append(cn);
+            txtEx.setText(es);
+            txtEx.setVisibility(View.VISIBLE);
+        }
+        if ("A".equals(mode)) {
+            List<Word> variants = db.variantsOf(w.id);
+            if (!variants.isEmpty()) {
+                StringBuilder vs = new StringBuilder("变形词");
+                for (Word vw : variants) vs.append('\n').append(vw.word).append("  ").append(vw.meaningDisplay());
+                ((TextView) v.findViewById(R.id.txtRvVariants)).setText(vs);
+                v.findViewById(R.id.txtRvVariants).setVisibility(View.VISIBLE);
+            }
+        }
+        ViewUtil.scaleAll(v, this);
+        new AlertDialog.Builder(this).setView(v).setPositiveButton("关闭", null).show();
+    }
+
+    @Override
+    protected void onPause() {
+        saveSession();
+        super.onPause();
+    }
+
     @Override
     protected void onDestroy() {
+        // 旋转重建不算退出，保留缓存；真正离开答题页时清理缓存。
+        if (!isChangingConfigurations()) QuizSession.clear(this);
         if (speech != null) speech.shutdown();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();

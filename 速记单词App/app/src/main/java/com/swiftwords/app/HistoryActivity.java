@@ -319,7 +319,9 @@ public class HistoryActivity extends BaseActivity {
             Toast.makeText(this, "这一项没有可重测的单词", Toast.LENGTH_SHORT).show();
             return;
         }
+        QuizSession.clear(this);
         Intent i = new Intent(this, QuizActivity.class);
+        i.putExtra("sessionId", java.util.UUID.randomUUID().toString());
         i.putExtra("mode", "H");
         i.putExtra("retest", true);
         i.putExtra("poolWords", words.toArray(new String[0]));

@@ -140,7 +140,9 @@ public class ConfigActivity extends BaseActivity {
             Toast.makeText(this, "请先选择时长或题量", Toast.LENGTH_SHORT).show();
             return;
         }
+        QuizSession.clear(this);
         Intent i = new Intent(this, QuizActivity.class);
+        i.putExtra("sessionId", java.util.UUID.randomUUID().toString());
         i.putExtra("mode", mode);
         i.putExtra("kind", kind);
         i.putExtra("value", value);
