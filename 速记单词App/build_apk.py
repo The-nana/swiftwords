@@ -9,7 +9,7 @@ import io, os, glob, shutil, subprocess, zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(ROOT, "app", "src", "main")
-VERSION = "2.6.3"
+VERSION = "2.6.4"
 WORK = r"D:/APP/AI APP/buildwork/swiftwords_v" + VERSION.replace(".", "")
 WORK_APP = os.path.join(WORK, "app", "src", "main")
 BUILD = os.path.join(WORK, "build")
@@ -36,7 +36,7 @@ KOTLIN_CLASSES = os.path.join(BUILD, "kotlin_classes")
 JNI_WORK = os.path.join(BUILD, "jniLibs")
 OFFLINE_ABIS = ("arm64-v8a", "armeabi-v7a")
 WORK_APK = os.path.join(WORK, "signed.apk")
-APK_OUT = os.path.join(OUT_DIR, "速记单词_v2.6.3.apk")
+APK_OUT = os.path.join(OUT_DIR, "速记单词_v2.6.4.apk")
 
 env = os.environ.copy()
 env["JAVA_HOME"] = os.path.dirname(JDK)
@@ -53,11 +53,9 @@ def clean():
     # so old resource qualifiers never leak into a new APK.
     os.makedirs(WORK, exist_ok=True)
     os.makedirs(os.path.join(WORK_APP, "java"), exist_ok=True)
-    shutil.copytree(APP, WORK_APP, dirs_exist_ok=True)
-    # 语音模型与本体拆分：APK 不再内置 tts_model，改为单独的 zip 交付。
-    model_in_work = os.path.join(WORK_APP, "assets", "tts_model")
-    if os.path.isdir(model_in_work):
-        shutil.rmtree(model_in_work)
+    # 语音模型与本体拆分：复制时直接忽略 tts_model，避免 APK 内置 40MB 模型
+    shutil.copytree(APP, WORK_APP, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("tts_model"))
     os.makedirs(os.path.join(BUILD, "gen"), exist_ok=True)
     os.makedirs(os.path.join(BUILD, "classes"), exist_ok=True)
     os.makedirs(os.path.join(BUILD, "dex"), exist_ok=True)
@@ -106,7 +104,7 @@ def compile_resources():
          "--min-sdk-version", "21",
          "--target-sdk-version", "35",
          "--version-code", "17",
-         "--version-name", "2.6.3",
+         "--version-name", "2.6.4",
          "--auto-add-overlay"], "链接资源")
 
 

@@ -338,7 +338,8 @@ public class Speech {
     public boolean speak(String text) {
         if (closed) return false;
         if (text == null || text.trim().isEmpty()) return false;
-        String value = text.trim();
+        String value = OfflineSpeech.normalizeSpeechText(text);
+        if (value.isEmpty()) return false;
         // 内置离线神经语音优先：音质稳定，不依赖手机上的系统语音包。
         if (offline != null && !offlineFailed) {
             if (offlineReady) return offline.speak(value, rate(), Prefs.silenceScale(context), Prefs.ttsPitch(context));

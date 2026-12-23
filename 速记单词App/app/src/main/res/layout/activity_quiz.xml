@@ -73,21 +73,23 @@
                 </FrameLayout>
             </LinearLayout>
 
+            <!-- 原形固定预留高度，始终占位，避免点击「显示原型」后整页下移抖动 -->
             <TextView
                 android:id="@+id/txtBase"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_height="36dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center"
                 android:textColor="?attr/secondAccent"
-                android:textSize="16sp"
-                android:visibility="gone" />
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
 
             <TextView
                 android:id="@+id/txtWord"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center"
                 android:tag="question"
                 android:text="word"

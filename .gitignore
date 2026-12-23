@@ -17,6 +17,10 @@ __pycache__/
 速记单词App/app/libs/*.aar
 速记单词App/app/libs/*.jar
 
+# 电脑版便携运行库与构建产物（通过 Releases 单独交付）
+速记单词电脑版/便携版/
+速记单词电脑版/打包/
+
 # Android/IDE
 .gradle/
 .idea/

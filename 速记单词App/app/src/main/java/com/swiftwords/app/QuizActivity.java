@@ -292,8 +292,8 @@ public class QuizActivity extends BaseActivity {
             txtPhonetic.setVisibility(phonetic.isEmpty() ? View.GONE : View.VISIBLE);
         }
         txtBase.setText("");
-        txtBase.setVisibility(View.GONE);
-        btnShowBase.setVisibility("B".equals(mode) && baseWord != null ? View.VISIBLE : View.GONE);
+        txtBase.setVisibility(View.INVISIBLE);
+        btnShowBase.setVisibility("B".equals(mode) && baseWord != null ? View.VISIBLE : View.INVISIBLE);
 
         edtAnswer.setText("");
         edtAnswer.setEnabled(true);
@@ -374,7 +374,7 @@ public class QuizActivity extends BaseActivity {
                 if (revealedByHint && baseWord != null) {
                     txtBase.setText("原形：" + baseWord.word);
                     txtBase.setVisibility(View.VISIBLE);
-                    btnShowBase.setVisibility(View.GONE);
+                    btnShowBase.setVisibility(View.INVISIBLE);
                 }
             } else {
                 renderQuestion();
@@ -382,7 +382,7 @@ public class QuizActivity extends BaseActivity {
                 if (revealedByHint && baseWord != null) {
                     txtBase.setText("原形：" + baseWord.word);
                     txtBase.setVisibility(View.VISIBLE);
-                    btnShowBase.setVisibility(View.GONE);
+                    btnShowBase.setVisibility(View.INVISIBLE);
                 }
             }
             updateCountdown();
@@ -497,7 +497,7 @@ public class QuizActivity extends BaseActivity {
         revealedByHint = true;
         txtBase.setText("原形：" + baseWord.word);
         txtBase.setVisibility(View.VISIBLE);
-        btnShowBase.setVisibility(View.GONE);
+        btnShowBase.setVisibility(View.INVISIBLE);
         saveSession();
     }
 

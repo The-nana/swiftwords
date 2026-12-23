@@ -244,7 +244,8 @@ public class OfflineSpeech {
     /** pitch 为音调倍率：>1 升调（偏少年/少女/萝莉），<1 降调，1.0 原声。 */
     public synchronized boolean speak(String text, float speed, float silence, float pitch) {
         if (closed || text == null || text.trim().isEmpty()) return false;
-        String value = text.trim();
+        String value = normalizeSpeechText(text);
+        if (value.isEmpty()) return false;
         if (!ready) {
             pendingText = value;
             pendingSpeed = speed;
@@ -260,9 +261,9 @@ public class OfflineSpeech {
             float[] samples = (float[]) invoke(audio, "getSamples");
             if (samples == null || samples.length == 0) return false;
             int sampleRate = ((Number) invoke(audio, "getSampleRate")).intValue();
-            // 语速/音调后处理：模型自带 speed 在部分机型上听感不明显，这里用 OLA 时 stretch
-            // 保证调节一定生效；变调仍用重采样，两者互不串扰。
-            samples = applyEffects(samples, speed, pitch, sampleRate);
+            // 语速由模型原生 length_scale 控制（自然、无拼接金属音）；
+            // 音调用相位声码器真变调，保持时长与语速不变。
+            samples = applyEffects(samples, pitch, sampleRate);
             play(samples, sampleRate);
             return true;
         } catch (final Throwable e) {
@@ -281,8 +282,9 @@ public class OfflineSpeech {
         Class<?> cls = loader.loadClass("com.k2fsa.sherpa.onnx.GenerationConfig");
         Object gen = cls.getDeclaredConstructor().newInstance();
         invoke(gen, "setSid", 0);
-        // 语速统一由 applyEffects 的 OLA 时 stretch 处理；模型 speed 固定 1.0 避免双重加速。
-        invoke(gen, "setSpeed", 1.0f);
+        // 使用模型原生 speed（映射为 VITS length_scale=1/speed），比时域拉伸更自然无电音。
+        float s = speed < 0.5f ? 0.5f : (speed > 2.0f ? 2.0f : speed);
+        invoke(gen, "setSpeed", s);
         invoke(gen, "setSilenceScale", silence < 0f ? 0f : (silence > 1f ? 1f : silence));
         return gen;
     }
@@ -300,7 +302,7 @@ public class OfflineSpeech {
                     float[] samples = (float[]) invoke(audio, "getSamples");
                     if (samples == null || samples.length == 0) throw new Exception("合成结果为空");
                     int sampleRate = ((Number) invoke(audio, "getSampleRate")).intValue();
-                    writeWav(path, applyEffects(samples, speed, 1.0f, sampleRate), sampleRate);
+                    writeWav(path, applyEffects(samples, 1.0f, sampleRate), sampleRate);
                     handler.post(new Runnable() {
                         @Override public void run() { if (cb != null) cb.onReady(); }
                     });
@@ -367,42 +369,47 @@ public class OfflineSpeech {
                 || primitive == long.class && boxed == long.class;
     }
 
-    /** 先按时长拉伸调整语速，再独立变调；两道工序互不串扰。 */
-    private static float[] applyEffects(float[] samples, float speed, float pitch, int sampleRate) {
-        float s = speed < 0.5f ? 0.5f : (speed > 2.0f ? 2.0f : speed);
-        if (Math.abs(s - 1f) > 0.01f) samples = timeStretch(samples, s, sampleRate);
-        if (Math.abs(pitch - 1f) > 0.01f) samples = pitchShift(samples, pitch);
+    /** 音调用相位声码器独立处理；语速已在模型原生 length_scale 中生效。 */
+    private static float[] applyEffects(float[] samples, float pitch, int sampleRate) {
+        if (Math.abs(pitch - 1f) > 0.01f) samples = pitchShift(samples, pitch, sampleRate);
         return samples;
     }
 
     /**
-     * OLA 时域拉伸：只改时长、尽量保留音高。相比直接重采样，语速调节不会再带动音调变化，
-     * 因此单人声模型也能听出明确的快/慢差别，并且与音色预设叠加时不会互相抵消。
+     * 文本规范化：espeak-ng 在 espeakCHARS_AUTO 模式下会把「全大写单词」逐字母拼读
+     * （A B C D），导致 AIDS、BC、AD、PC 等词偶发读成字母；同时清理括号、sb./sth. 等符号。
      */
-    private static float[] timeStretch(float[] src, float speed, int sampleRate) {
-        if (src.length == 0 || Math.abs(speed - 1f) < 0.01f) return src;
-        int win = Math.max(256, Math.min(2048, (sampleRate <= 0 ? 22050 : sampleRate) / 25));
-        if (win % 2 == 1) win++;
-        int hopA = win / 4;
-        int hopS = Math.max(1, Math.round(hopA / speed));
-        int frames = (src.length - win) / hopA + 1;
-        if (frames <= 0) return src;
-        int outLen = (frames - 1) * hopS + win;
-        float[] acc = new float[outLen];
-        float[] norm = new float[outLen];
-        for (int k = 0, pos = 0; k < frames; k++, pos += hopA) {
-            int base = k * hopS;
-            for (int i = 0; i < win; i++) {
-                float w = 0.5f - 0.5f * (float) Math.cos(2.0 * Math.PI * i / (win - 1));
-                acc[base + i] += src[pos + i] * w;
-                norm[base + i] += w;
+    static String normalizeSpeechText(String text) {
+        if (text == null) return "";
+        String s = text.trim();
+        switch (s) {
+            case "AIDS": return "aids";
+            case "BC": return "B C";
+            case "AD": return "A D";
+            case "PC": return "P C";
+            case "X-ray": return "ex ray";
+            default: break;
+        }
+        s = s.replace("(", " ").replace(")", " ")
+                .replace(" - ", "-").replace("  ", " ").trim();
+        s = s.replaceAll("(?i)\\bsb\\.?\\b", "somebody")
+                .replaceAll("(?i)\\bsth\\.?\\b", "something");
+        StringBuilder out = new StringBuilder();
+        for (String token : s.split("\\s+")) {
+            if (token.isEmpty()) continue;
+            if (out.length() > 0) out.append(' ');
+            if (token.matches("[A-Z]{2,}")) {
+                for (int i = 0; i < token.length(); i++) {
+                    if (i > 0) out.append(' ');
+                    out.append(token.charAt(i));
+                }
+            } else if (token.matches("[A-Za-z]+") && !token.equals("I")) {
+                out.append(token.toLowerCase(java.util.Locale.ROOT));
+            } else {
+                out.append(token);
             }
         }
-        float[] out = new float[outLen];
-        for (int i = 0; i < outLen; i++) {
-            out[i] = norm[i] > 0.05f ? acc[i] / norm[i] : 0f;
-        }
-        return out;
+        return out.toString();
     }
 
     /** 手动写 16-bit 单声道 PCM WAV，避免依赖 sherpa 的 save 方法（它不带后处理）。 */
@@ -453,25 +460,148 @@ public class OfflineSpeech {
     }
 
     /**
-     * 变调：以 step=pitch 在原采样序列上取样，播放采样率保持不变。
-     * pitch>1 时输出变短、音高升高（更“尖”，偏少年/少女/萝莉）；
-     * pitch<1 时输出变长、音高降低（更低沉）。线性插值避免明显锯齿。
+     * 真变调：先用相位声码器按 pitch 倍拉长时长（保持音高），再按同倍率重采样回原时长，
+     * 最终音高 × pitch、时长不变，且带抗混叠低通，避免线性插值重采样的金属「电音」。
      */
-    private static float[] pitchShift(float[] src, float pitch) {
-        if (src.length == 0) return src;
-        int outLen = Math.max(1, Math.round(src.length / pitch));
-        float[] out = new float[outLen];
-        for (int i = 0; i < outLen; i++) {
-            float pos = i * pitch;
-            int i0 = (int) pos;
-            if (i0 >= src.length - 1) {
-                out[i] = src[src.length - 1];
-                continue;
-            }
-            float frac = pos - i0;
-            out[i] = src[i0] * (1f - frac) + src[i0 + 1] * frac;
+    private static float[] pitchShift(float[] src, float pitch, int sampleRate) {
+        if (src.length == 0 || Math.abs(pitch - 1f) < 0.01f) return src;
+        float p = pitch < 0.5f ? 0.5f : (pitch > 2.0f ? 2.0f : pitch);
+        int sr = sampleRate <= 0 ? 22050 : sampleRate;
+        int n = sr <= 16000 ? 512 : 1024;
+        while (n > 256 && n > src.length / 2) n /= 2;
+        if (n < 256) return src;
+        int ha = n / 4;
+        int hs = Math.max(1, Math.round(ha * p));
+        int frames = (src.length - n) / ha + 1;
+        if (frames < 2) return src;
+        float[] stretched = phaseVocoderStretch(src, n, ha, hs, frames);
+        int fadeLen = Math.min(src.length / 4, sr / 200); // 5ms
+        float[] out = resampleSinc(stretched, src.length, p);
+        for (int i = 0; i < fadeLen; i++) {
+            float g = i / (float) fadeLen;
+            out[i] *= g;
+            out[out.length - 1 - i] *= g;
         }
         return out;
+    }
+
+    /** 相位声码器时域拉伸：只改时长、保留音高，75% 重叠 Hann 窗相加归一化。 */
+    private static float[] phaseVocoderStretch(float[] src, int n, int ha, int hs, int frames) {
+        int bins = n / 2 + 1;
+        double[] win = new double[n];
+        for (int i = 0; i < n; i++) {
+            win[i] = 0.5 - 0.5 * Math.cos(2.0 * Math.PI * i / (n - 1));
+        }
+        double[] expected = new double[bins];
+        for (int k = 0; k < bins; k++) expected[k] = 2.0 * Math.PI * k * ha / n;
+        double ratio = (double) hs / ha;
+        double[] prevPhase = new double[bins];
+        double[] outPhase = new double[bins];
+        double[] re = new double[n];
+        double[] im = new double[n];
+        int outLen = (frames - 1) * hs + n;
+        float[] acc = new float[outLen];
+        float[] norm = new float[outLen];
+        boolean first = true;
+        for (int f = 0; f < frames; f++) {
+            int start = f * ha;
+            for (int i = 0; i < n; i++) {
+                re[i] = src[start + i] * win[i];
+                im[i] = 0;
+            }
+            fft(re, im, false);
+            for (int k = 0; k < bins; k++) {
+                double mag = Math.hypot(re[k], im[k]);
+                double phase = Math.atan2(im[k], re[k]);
+                if (first) {
+                    outPhase[k] = phase;
+                } else {
+                    double d = phase - prevPhase[k] - expected[k];
+                    d = Math.atan2(Math.sin(d), Math.cos(d));
+                    double v = outPhase[k] + (expected[k] + d) * ratio;
+                    outPhase[k] = v - 2.0 * Math.PI * Math.floor((v + Math.PI) / (2.0 * Math.PI));
+                }
+                prevPhase[k] = phase;
+                re[k] = mag * Math.cos(outPhase[k]);
+                im[k] = mag * Math.sin(outPhase[k]);
+            }
+            for (int k = 1; k < n / 2; k++) {
+                re[n - k] = re[k];
+                im[n - k] = -im[k];
+            }
+            fft(re, im, true);
+            int dest = f * hs;
+            for (int i = 0; i < n; i++) {
+                double w = win[i];
+                acc[dest + i] += (float) (re[i] * w);
+                norm[dest + i] += (float) (w * w);
+            }
+            first = false;
+        }
+        for (int i = 0; i < outLen; i++) {
+            acc[i] = norm[i] > 0.05f ? acc[i] / norm[i] : 0f;
+        }
+        return acc;
+    }
+
+    /** 窗化 sinc 重采样：降采样时自动按 1/step 低通，避免高频混叠。 */
+    private static float[] resampleSinc(float[] src, int outLen, double step) {
+        float[] out = new float[outLen];
+        if (outLen == 0 || src.length == 0) return out;
+        int radius = 8;
+        double cutoff = Math.min(1.0, 1.0 / step);
+        for (int i = 0; i < outLen; i++) {
+            double pos = i * step;
+            int center = (int) Math.floor(pos);
+            double sum = 0;
+            for (int k = center - radius; k <= center + radius; k++) {
+                if (k < 0 || k >= src.length) continue;
+                double t = pos - k;
+                double w = 0.5 + 0.5 * Math.cos(Math.PI * t / radius);
+                double s = Math.abs(t) < 1e-9 ? 1.0
+                        : Math.sin(Math.PI * t * cutoff) / (Math.PI * t * cutoff);
+                sum += src[k] * s * w;
+            }
+            out[i] = (float) (sum * cutoff);
+        }
+        return out;
+    }
+
+    /** 原地基 2 FFT（2 的幂长度），inverse=true 时包含 1/n 归一化。 */
+    private static void fft(double[] re, double[] im, boolean inverse) {
+        int n = re.length;
+        for (int i = 1, j = 0; i < n; i++) {
+            int bit = n >> 1;
+            for (; (j & bit) != 0; bit >>= 1) j ^= bit;
+            j ^= bit;
+            if (i < j) {
+                double tr = re[i]; re[i] = re[j]; re[j] = tr;
+                double ti = im[i]; im[i] = im[j]; im[j] = ti;
+            }
+        }
+        for (int len = 2; len <= n; len <<= 1) {
+            double ang = (inverse ? 2 : -2) * Math.PI / len;
+            double wlr = Math.cos(ang), wli = Math.sin(ang);
+            for (int i = 0; i < n; i += len) {
+                double wr = 1, wi = 0;
+                for (int j = 0; j < len / 2; j++) {
+                    int u = i + j, v = u + len / 2;
+                    double vr = re[v] * wr - im[v] * wi;
+                    double vi = re[v] * wi + im[v] * wr;
+                    re[v] = re[u] - vr; im[v] = im[u] - vi;
+                    re[u] += vr; im[u] += vi;
+                    double nwr = wr * wlr - wi * wli;
+                    wi = wr * wli + wi * wlr;
+                    wr = nwr;
+                }
+            }
+        }
+        if (inverse) {
+            for (int i = 0; i < n; i++) {
+                re[i] /= n;
+                im[i] /= n;
+            }
+        }
     }
 
     private void play(float[] samples, int sampleRate) {
