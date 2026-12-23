@@ -298,16 +298,21 @@ public class HistoryActivity extends BaseActivity {
         for (String line : detail.split("\n")) {
             String t = line.trim();
             if (t.isEmpty()) continue;
-            String[] parts = t.split("\\s+", 2);
-            String word = parts[0];
-            d.words.add(word);
-            if (t.contains("错误：")) {
-                String input = t.substring(t.indexOf("错误：") + 3).trim();
+            String word;
+            int err = t.lastIndexOf(" 错误：");
+            if (err > 0) {
+                word = t.substring(0, err).trim();
+                String input = t.substring(err + 4).trim();
+                d.words.add(word);
                 d.wrong.add(word + "（填错：" + input + "）");
-            } else if (t.contains("不会")) {
-                d.skipped.add(word);
-            } else {
+            } else if (t.endsWith(" 正确")) {
+                word = t.substring(0, t.length() - 3).trim();
+                d.words.add(word);
                 d.correct.add(word);
+            } else if (t.endsWith(" 不会")) {
+                word = t.substring(0, t.length() - 3).trim();
+                d.words.add(word);
+                d.skipped.add(word);
             }
         }
         return d;

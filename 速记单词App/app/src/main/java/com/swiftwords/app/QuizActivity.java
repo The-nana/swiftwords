@@ -666,7 +666,7 @@ public class QuizActivity extends BaseActivity {
             variantCard.setVisibility(View.GONE);
             return;
         }
-        List<Word> variants = db.variantsOf(current.id);
+        List<Word> variants = db.variantsWithRelated(current);
         if (variants.isEmpty()) {
             variantCard.setVisibility(View.GONE);
             return;
@@ -924,7 +924,8 @@ public class QuizActivity extends BaseActivity {
         h.seconds = seconds;
         h.interrupted = interrupted;
         h.detail = detail.toString();
-        db.insertHistory(h);
+        // 本轮一道题都没答就退出，不写入历史记录，避免产生空记录。
+        if (answered > 0) db.insertHistory(h);
 
         hideKeyboard();
 
@@ -975,7 +976,7 @@ public class QuizActivity extends BaseActivity {
         bar.setLayoutParams(lp);
     }
 
-    private static final Pattern DETAIL_LINE = Pattern.compile("^(\\S+)\\s+(正确|错误：(.*)|不会)$");
+    private static final Pattern DETAIL_LINE = Pattern.compile("^(.+?)\\s+(正确|错误：(.*)|不会)$");
 
     /** 从本轮明细中提取已答题目：{单词, 结果, 错写输入}，顺序即作答顺序。 */
     private List<String[]> reviewItems() {
@@ -1063,7 +1064,7 @@ public class QuizActivity extends BaseActivity {
             txtEx.setVisibility(View.VISIBLE);
         }
         if ("A".equals(mode)) {
-            List<Word> variants = db.variantsOf(w.id);
+            List<Word> variants = db.variantsWithRelated(w);
             if (!variants.isEmpty()) {
                 StringBuilder vs = new StringBuilder("变形词");
                 for (Word vw : variants) vs.append('\n').append(vw.word).append("  ").append(vw.meaningDisplay());

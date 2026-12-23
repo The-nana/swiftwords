@@ -23,7 +23,7 @@ import java.util.Map;
 
 public class Db extends SQLiteOpenHelper {
     private static final String DB_NAME = "swiftwords.db";
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 5;
     public static final double BASE_WEIGHT = 0.5;
     private static Db instance;
     private final Context appContext;
@@ -47,7 +47,7 @@ public class Db extends SQLiteOpenHelper {
                 "id TEXT PRIMARY KEY, word TEXT, phonetic TEXT, baseId TEXT, isBase INTEGER," +
                 "meanings TEXT, meaningRaw TEXT, example TEXT, exampleTranslation TEXT," +
                 "pos TEXT, source TEXT, day INTEGER, weight REAL, wrongInputs TEXT, cooldown INTEGER," +
-                "synonyms TEXT, modified INTEGER, antonyms TEXT, sup TEXT, hidden INTEGER)");
+                "synonyms TEXT, modified INTEGER, antonyms TEXT, sup TEXT, hidden INTEGER, related TEXT)");
         db.execSQL("CREATE INDEX idx_words_word ON words(word)");
         db.execSQL("CREATE INDEX idx_words_base ON words(baseId)");
         db.execSQL("CREATE TABLE history (" +
@@ -78,6 +78,11 @@ public class Db extends SQLiteOpenHelper {
             // v3 -> v4：新增隐藏标记，被删除的内置词从这里恢复。
             db.execSQL("ALTER TABLE words ADD COLUMN hidden INTEGER");
             db.execSQL("UPDATE words SET hidden=0 WHERE hidden IS NULL");
+        }
+        if (oldVersion < 5) {
+            // v4 -> v5：新增同族相关词列，供变形词卡片推荐衍生词。
+            db.execSQL("ALTER TABLE words ADD COLUMN related TEXT");
+            db.execSQL("UPDATE words SET related='[]' WHERE related IS NULL");
         }
     }
 
@@ -118,8 +123,8 @@ public class Db extends SQLiteOpenHelper {
         applyDataFixesIfNeeded();
     }
 
-    // v4: 修正 ant/antonyms 字段名不一致后，强制重跑一次回填，确保老库也能拿到偏义/反义词。
-    private static final int DATA_FIX_VERSION = 4;
+    // v5: 刷新静态词库（大小写、错误原型、新增衍生词与同族相关词），保留用户数据。
+    private static final int DATA_FIX_VERSION = 5;
 
     /**
      * 一次性修补静态词库数据（不改权重、错词记录、冷却和历史）：
@@ -177,6 +182,9 @@ public class Db extends SQLiteOpenHelper {
         // 只补静态词典数据，不触碰权重、错词、冷却、历史。
         backfillEnrichment(db);
 
+        // v5：刷新静态词库并插入新增衍生词，保留用户权重/错词/隐藏/历史。
+        refreshStaticVocab(db);
+
         Prefs.setDataFixVersion(appContext, DATA_FIX_VERSION);
     }
 
@@ -226,6 +234,56 @@ public class Db extends SQLiteOpenHelper {
         }
     }
 
+    /**
+     * 用 assets/words.json 刷新内置词库的静态字段并补插新增衍生词；
+     * 只更新静态列，绝不触碰用户的权重、错词、冷却、隐藏、偏义、反义词与历史。
+     */
+    private void refreshStaticVocab(SQLiteDatabase db) {
+        try {
+            InputStream in = appContext.getAssets().open("words.json");
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            in.close();
+            JSONObject root = new JSONObject(new String(bos.toByteArray(), "UTF-8"));
+            JSONArray arr = root.getJSONArray("words");
+            java.util.Set<String> existing = new java.util.HashSet<>();
+            Cursor c = db.query(TABLE_WORDS, new String[]{"id"}, null, null, null, null, null);
+            while (c.moveToNext()) existing.add(c.getString(0));
+            c.close();
+            db.beginTransaction();
+            try {
+                for (int i = 0; i < arr.length(); i++) {
+                    Word w = wordFromJson(arr.getJSONObject(i));
+                    if (existing.contains(w.id)) {
+                        ContentValues cv = new ContentValues();
+                        cv.put("word", w.word);
+                        cv.put("phonetic", w.phonetic);
+                        cv.put("baseId", w.baseId);
+                        cv.put("isBase", w.isBase ? 1 : 0);
+                        cv.put("meanings", toJsonArray(w.meanings).toString());
+                        cv.put("meaningRaw", w.meaningRaw);
+                        cv.put("example", w.example);
+                        cv.put("exampleTranslation", w.exampleTranslation);
+                        cv.put("pos", w.pos);
+                        cv.put("source", w.source);
+                        cv.put("day", w.day);
+                        cv.put("related", toJsonArray(w.related).toString());
+                        db.update(TABLE_WORDS, cv, "id=?", new String[]{w.id});
+                    } else {
+                        insertOrReplaceWord(db, w);
+                    }
+                }
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
+            }
+        } catch (Exception e) {
+            // 刷新失败不影响主流程，旧库仍可正常使用
+        }
+    }
+
     private static void updateBase(SQLiteDatabase db, String id, boolean isBase, String baseId) {
         ContentValues cv = new ContentValues();
         cv.put("isBase", isBase ? 1 : 0);
@@ -251,6 +309,7 @@ public class Db extends SQLiteOpenHelper {
         cv.put("wrongInputs", toJsonArray(w.wrongInputs).toString());
         cv.put("cooldown", w.cooldown);
         cv.put("synonyms", toJsonArray(w.synonyms).toString());
+        cv.put("related", toJsonArray(w.related).toString());
         cv.put("antonyms", toJsonArray(w.antonyms).toString());
         cv.put("sup", toJsonArray(w.sup).toString());
         cv.put("modified", w.modified ? 1 : 0);
@@ -295,6 +354,7 @@ public class Db extends SQLiteOpenHelper {
         w.wrongInputs = fromJsonArray(o.optJSONArray("wrongInputs"));
         w.cooldown = o.optInt("cooldown");
         w.synonyms = fromJsonArray(o.optJSONArray("synonyms"));
+        w.related = fromJsonArray(o.optJSONArray("related"));
         JSONArray antArr = o.optJSONArray("ant");
         if (antArr == null) antArr = o.optJSONArray("antonyms");
         w.antonyms = fromJsonArray(antArr);
@@ -323,6 +383,7 @@ public class Db extends SQLiteOpenHelper {
             o.put("wrongInputs", toJsonArray(w.wrongInputs));
             o.put("cooldown", w.cooldown);
             o.put("synonyms", toJsonArray(w.synonyms));
+            o.put("related", toJsonArray(w.related));
             o.put("ant", toJsonArray(w.antonyms));
             o.put("sup", toJsonArray(w.sup));
             o.put("modified", w.modified);
@@ -379,6 +440,14 @@ public class Db extends SQLiteOpenHelper {
                 w.sup = fromJsonArray(new JSONArray(c.getString(supIdx)));
             } catch (Exception e) {
                 w.sup = new ArrayList<>();
+            }
+        }
+        int relIdx = c.getColumnIndex("related");
+        if (relIdx >= 0) {
+            try {
+                w.related = fromJsonArray(new JSONArray(c.getString(relIdx)));
+            } catch (Exception e) {
+                w.related = new ArrayList<>();
             }
         }
         int modIdx = c.getColumnIndex("modified");
@@ -469,6 +538,35 @@ public class Db extends SQLiteOpenHelper {
         while (c.moveToNext()) list.add(cursorToWord(c));
         c.close();
         return list;
+    }
+
+    /** 变形词卡片：本词变形词 + 同族相关词及其变形词（去重、限量）。 */
+    public List<Word> variantsWithRelated(Word base) {
+        List<Word> out = new ArrayList<>();
+        if (base == null) return out;
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        seen.add(base.id);
+        java.util.List<Word> own = variantsOf(base.id);
+        for (Word v : own) {
+            if (seen.add(v.id)) out.add(v);
+        }
+        if (base.related != null) {
+            List<Word> relBases = new ArrayList<>();
+            for (String name : base.related) {
+                Word r = findWordByWord(name);
+                if (r != null && !r.hidden && seen.add(r.id)) {
+                    out.add(r);
+                    relBases.add(r);
+                }
+            }
+            for (Word r : relBases) {
+                for (Word v : variantsOf(r.id)) {
+                    if (out.size() >= 20) break;
+                    if (seen.add(v.id)) out.add(v);
+                }
+            }
+        }
+        return out;
     }
 
     public int highWeightCount(double threshold) {

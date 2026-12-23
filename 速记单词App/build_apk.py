@@ -9,7 +9,7 @@ import io, os, glob, shutil, subprocess, zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(ROOT, "app", "src", "main")
-VERSION = "2.6.0"
+VERSION = "2.6.3"
 WORK = r"D:/APP/AI APP/buildwork/swiftwords_v" + VERSION.replace(".", "")
 WORK_APP = os.path.join(WORK, "app", "src", "main")
 BUILD = os.path.join(WORK, "build")
@@ -36,7 +36,7 @@ KOTLIN_CLASSES = os.path.join(BUILD, "kotlin_classes")
 JNI_WORK = os.path.join(BUILD, "jniLibs")
 OFFLINE_ABIS = ("arm64-v8a", "armeabi-v7a")
 WORK_APK = os.path.join(WORK, "signed.apk")
-APK_OUT = os.path.join(OUT_DIR, "速记单词_v2.6.0.apk")
+APK_OUT = os.path.join(OUT_DIR, "速记单词_v2.6.3.apk")
 
 env = os.environ.copy()
 env["JAVA_HOME"] = os.path.dirname(JDK)
@@ -106,7 +106,7 @@ def compile_resources():
          "--min-sdk-version", "21",
          "--target-sdk-version", "35",
          "--version-code", "17",
-         "--version-name", "2.6.0",
+         "--version-name", "2.6.3",
          "--auto-add-overlay"], "链接资源")
 
 

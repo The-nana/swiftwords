@@ -31,6 +31,8 @@ public class Word {
     public int cooldown = 0;
     /** 高质量近义词；为空时回退到 AnswerMatcher 的通用近义词组。 */
     public List<String> synonyms = new ArrayList<>();
+    /** 同族相关词（英文词名），用于变形词卡片补充推荐衍生词。 */
+    public List<String> related = new ArrayList<>();
     /** 反义词（中文），为空表示无反义词，显示层自动隐藏。 */
     public List<String> antonyms = new ArrayList<>();
     /** 补充的次要义项（偏义），显示时用虚线下划线标记，也纳入判题。 */
